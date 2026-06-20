@@ -3,1159 +3,954 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raqobatchilar Tahlili 2026</title>
+<title>USAT · Raqobat Razvedkasi Dosyesi — Sirli Xaridor 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════════════════
-   VISUAL SYSTEM DECLARATION
-   Typefaces : Space Grotesk (display/label) + Space Mono (data)
-   Backgrounds: #09090F (ink) · #0E101A (surface)
-   Type scale : 64 / 48 / 32 / 20 / 16 / 13 / 11
-   Accent     : #E8C547 (amber gold – USAT)
-   Grid       : 64px outer margin, 8-column, 24px gap
-   Rhythm     : hairline rules (1px) as section separators
-   ═══════════════════════════════════════════════════════ */
-:root {
-  --ink:      #09090F;
-  --surface:  #0E101A;
-  --card:     #111420;
-  --rule:     rgba(255,255,255,0.1);
-  --rule2:    rgba(255,255,255,0.05);
-
-  --amber:    #E8C547;
-  --amber-bg: rgba(232,197,71,0.08);
-  --green:    #52C47A;
-  --green-bg: rgba(82,196,122,0.07);
-  --red:      #E05757;
-  --red-bg:   rgba(224,87,87,0.07);
-  --blue:     #4B9AF5;
-  --blue-bg:  rgba(75,154,245,0.07);
-
-  --txt:   #ECEEF2;
-  --txt2:  #8B92A2;
-  --txt3:  #656D81;
-
-  --grotesk: 'Space Grotesk', sans-serif;
-  --mono:    'Space Mono', monospace;
-
-  --outer: clamp(20px, 5vw, 64px);
-  --gap:   24px;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--ink);
-  color: var(--txt);
-  font-family: var(--grotesk);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ─── UTILITIES ──────────────────────────────────────── */
-.mono { font-family: var(--mono); }
-.amber { color: var(--amber); }
-.green { color: var(--green); }
-.red   { color: var(--red); }
-.muted { color: var(--txt2); }
-
-/* ─── ENTRY ANIMATIONS ───────────────────────────────── */
-.fade { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-.fade.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } }
-
-/* ─── OUTER LAYOUT ───────────────────────────────────── */
-.outer { padding: 0 var(--outer); }
-.rule  { height: 1px; background: var(--rule); margin: 0 var(--outer); }
-.rule2 { height: 1px; background: var(--rule2); margin: 0 var(--outer); }
-.spacer-xl  { height: 72px; }
-.spacer-lg  { height: 48px; }
-.spacer-md  { height: 32px; }
-.spacer-sm  { height: 20px; }
-
-/* ─── MASTHEAD ───────────────────────────────────────── */
-.masthead {
-  padding: 20px var(--outer);
-  display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid var(--rule);
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(9,9,15,0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.masthead-pub {
-  font-family: var(--mono);
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--amber);
-}
-.masthead-right {
-  display: flex; align-items: center; gap: 20px;
-}
-.conf-seal {
-  font-family: var(--mono);
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--red);
-  border: 1px solid currentColor;
-  padding: 3px 10px;
-}
-.masthead-date {
-  font-family: var(--mono);
-  font-size: 11px; color: var(--txt3);
-}
-
-/* ─── HERO ───────────────────────────────────────────── */
-.hero {
-  padding: 64px var(--outer) 56px;
-  border-bottom: 1px solid var(--rule);
-}
-.hero-kicker {
-  font-family: var(--mono);
-  font-size: 11px; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--txt3);
-  margin-bottom: 20px;
-}
-.hero-title {
-  font-size: clamp(36px, 5.5vw, 64px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -1.5px;
-  text-wrap: balance;
-  margin-bottom: 16px;
-}
-.hero-title em {
-  font-style: normal;
-  color: var(--amber);
-  font-weight: 300;
-}
-.hero-deck {
-  font-size: 16px; color: var(--txt2);
-  max-width: 560px; line-height: 1.7;
-  margin-bottom: 48px;
-  text-wrap: pretty;
-}
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--rule);
-  border-left: 1px solid var(--rule);
-}
-@media (max-width: 700px) { .hero-stats { grid-template-columns: repeat(2,1fr); } }
-.hero-stat {
-  padding: 24px;
-  border-bottom: 1px solid var(--rule);
-  border-right: 1px solid var(--rule);
-}
-.hs-num {
-  font-family: var(--mono);
-  font-size: 40px; font-weight: 700; line-height: 1;
-  margin-bottom: 6px;
-  letter-spacing: -1px;
-}
-.hs-num.a { color: var(--amber); }
-.hs-num.g { color: var(--green); }
-.hs-num.r { color: var(--red); }
-.hs-num.b { color: var(--blue); }
-.hs-label { font-family: var(--mono); font-size: 11px; color: var(--txt3); letter-spacing: 1px; text-transform: uppercase; }
-
-/* ─── SECTION HEADER ─────────────────────────────────── */
-.sec-header {
-  display: flex; align-items: baseline; gap: 16px;
-  padding: 40px var(--outer) 28px;
-}
-.sec-n {
-  font-family: var(--mono); font-size: 11px;
-  color: var(--txt3); letter-spacing: 2px;
-  flex-shrink: 0;
-}
-.sec-title {
-  font-size: 22px; font-weight: 600; color: var(--txt);
-  letter-spacing: -0.5px;
-}
-.sec-rule { flex: 1; height: 1px; background: var(--rule); }
-
-/* ─── USAT STRIP ─────────────────────────────────────── */
-.usat-strip {
-  background: var(--amber-bg);
-  border-top: 1px solid rgba(232,197,71,0.25);
-  border-bottom: 1px solid rgba(232,197,71,0.25);
-  padding: 24px var(--outer);
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-  gap: 0;
-}
-@media (max-width: 900px) { .usat-strip { grid-template-columns: repeat(3,1fr); } }
-@media (max-width: 500px) { .usat-strip { grid-template-columns: repeat(2,1fr); } }
-.usat-cell {
-  padding: 8px 24px 8px 0;
-  border-right: 1px solid rgba(232,197,71,0.15);
-  margin-right: 24px;
-}
-.usat-cell:last-child { border-right: none; margin-right: 0; }
-.uc-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--txt3); margin-bottom: 4px; }
-.uc-val { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--amber); line-height: 1; margin-bottom: 2px; }
-.uc-sub { font-family: var(--grotesk); font-size: 12px; color: var(--txt3); }
-
-/* ─── BAR CHART (CSS-native) ─────────────────────────── */
-.bar-section { padding: 0 var(--outer); }
-.bar-chart { width: 100%; }
-.bar-row {
-  display: grid;
-  grid-template-columns: 200px 1fr 56px;
-  gap: 0 12px;
-  align-items: center;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--rule2);
-  transition: background .15s;
-}
-.bar-row:hover { background: rgba(255,255,255,0.02); }
-.bar-row.usat-row { background: var(--amber-bg); }
-.bar-row.usat-row:hover { background: rgba(232,197,71,0.12); }
-.bar-label {
-  font-family: var(--mono); font-size: 11px;
-  color: var(--txt2); text-align: right;
-  padding-right: 12px; line-height: 1.3;
-}
-.bar-row.usat-row .bar-label { color: var(--amber); font-weight: 700; }
-.bar-track { height: 18px; position: relative; }
-.bar-fill {
-  height: 100%; border-radius: 0;
-  background: var(--surface);
-  position: absolute; left: 0; top: 0;
-  transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
-}
-.bar-fill.slate { background: #2A3140; }
-.bar-fill.amber { background: var(--amber); }
-.bar-fill.green { background: var(--green); }
-.bar-fill.red   { background: var(--red); }
-.bar-fill.gold  { background: rgba(232,197,71,0.5); }
-.bar-fill.tier1 { background: #1A3A28; } /* cheap green */
-.bar-fill.tier2 { background: #243040; } /* mid slate */
-.bar-fill.tier3 { background: #3A1818; } /* expensive red */
-.bar-val {
-  font-family: var(--mono); font-size: 11px;
-  color: var(--txt3); white-space: nowrap;
-}
-.bar-row.usat-row .bar-val { color: var(--amber); font-weight: 700; }
-
-/* bar chart: wider labels on small screens */
-@media (max-width: 600px) {
-  .bar-row { grid-template-columns: 120px 1fr 48px; }
-  .bar-label {
-    font-size: 10px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  :root{
+    --ink:#13171F;          /* deep near-black navy */
+    --ink-soft:#39414F;
+    --paper:#F4F4F1;        /* cool field paper */
+    --paper-2:#ECECE6;
+    --line:#D6D6CE;
+    --line-strong:#B9B9AE;
+    --brand:#1F5F8B;        /* USAT steel authority blue */
+    --brand-deep:#143E5B;
+    --fakt:#334155;  --fakt-bg:#EAEEF2;  --fakt-edge:#7E93A8;
+    --xulosa:#8A5A12; --xulosa-bg:#F8EFDD; --xulosa-edge:#C99A4A;
+    --tavsiya:#185C40; --tavsiya-bg:#E4F1E8; --tavsiya-edge:#4E9B73;
+    --gold:#B07A12;   --gold-bg:#FBF1D8;
+    --red:#A83232;    --red-bg:#F6E5E3;
+    --shadow:0 1px 2px rgba(19,23,31,.06),0 8px 24px rgba(19,23,31,.05);
   }
-  .chart-axis { padding-left: 132px; }
-}
-
-/* bar initial state (animate in) */
-.bar-fill { width: 0 !important; }
-.bar-fill.animated { width: var(--w) !important; }
-
-/* ─── CHART AXIS ─────────────────────────────────────── */
-.chart-axis {
-  display: flex; justify-content: space-between;
-  padding: 4px 0 0 212px;
-  border-top: 1px solid var(--rule2);
-  margin-bottom: 4px;
-}
-.axis-tick { font-family: var(--mono); font-size: 10px; color: var(--txt3); }
-
-/* ─── 2-COL LAYOUT ───────────────────────────────────── */
-.two-col {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: var(--gap); padding: 0 var(--outer);
-}
-@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
-
-.col-panel {
-  border-top: 1px solid var(--rule);
-  padding-top: 24px;
-}
-.col-eyebrow {
-  font-family: var(--mono); font-size: 10px;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--txt3); margin-bottom: 8px;
-}
-.col-heading { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-.col-sub { font-size: 13px; color: var(--txt3); margin-bottom: 20px; }
-
-/* ─── INSIGHTS (editorial pull-quote style) ──────────── */
-.insights { padding: 0 var(--outer); }
-.insight-row {
-  display: grid; grid-template-columns: 48px 1fr;
-  gap: 24px; padding: 24px 0;
-  border-bottom: 1px solid var(--rule2);
-  align-items: start;
-}
-.insight-row:first-child { border-top: 1px solid var(--rule); }
-.insight-n {
-  font-family: var(--mono); font-size: 32px; font-weight: 700;
-  color: var(--txt3); line-height: 1; padding-top: 4px;
-}
-.insight-body {}
-.insight-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-.insight-text { font-size: 14px; color: var(--txt2); line-height: 1.7; text-wrap: pretty; }
-.insight-row.amber .insight-n { color: var(--amber); }
-.insight-row.green .insight-n { color: var(--green); }
-.insight-row.red   .insight-n { color: var(--red); }
-.insight-row.blue  .insight-n { color: var(--blue); }
-
-/* ─── MATRIX ─────────────────────────────────────────── */
-.matrix { padding: 0 var(--outer); }
-.matrix-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-@media (max-width: 768px) { .matrix-inner { grid-template-columns: 1fr; } }
-
-.matrix-col {}
-.matrix-head {
-  font-family: var(--mono); font-size: 11px;
-  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-  padding-bottom: 12px;
-  border-bottom: 2px solid;
-  margin-bottom: 20px;
-}
-.matrix-head.s { color: var(--green); border-color: var(--green); }
-.matrix-head.w { color: var(--red); border-color: var(--red); }
-
-.matrix-item {
-  display: flex; gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule2);
-  align-items: flex-start;
-}
-.mi-tick {
-  font-family: var(--mono); font-size: 13px;
-  flex-shrink: 0; margin-top: 1px;
-}
-.mi-tick.s { color: var(--green); }
-.mi-tick.w { color: var(--red); }
-.mi-text strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-.mi-text span { font-size: 13px; color: var(--txt2); line-height: 1.6; text-wrap: pretty; }
-
-/* ─── TACTICS (numbered editorial list) ──────────────── */
-.tactics { padding: 0 var(--outer); }
-.tactic-row {
-  display: grid; grid-template-columns: 48px 200px 1fr;
-  gap: 24px; padding: 24px 0;
-  border-bottom: 1px solid var(--rule2);
-  align-items: start;
-}
-.tactic-row:first-child { border-top: 1px solid var(--rule); }
-@media (max-width: 768px) {
-  .tactic-row { grid-template-columns: 32px 1fr; gap: 6px 16px; }
-  .tactic-who  { grid-column: 2; padding-top: 0; margin-bottom: 4px; }
-  .tactic-body { grid-column: 2; }
-}
-
-.tactic-n {
-  font-family: var(--mono); font-size: 28px; font-weight: 700;
-  color: var(--txt3); line-height: 1;
-}
-.tactic-who {
-  padding-top: 4px;
-}
-.tactic-uni {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--amber); margin-bottom: 4px;
-}
-.tactic-cat { font-size: 13px; font-weight: 600; color: var(--txt2); }
-.tactic-body {}
-.tactic-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-.tactic-desc { font-size: 14px; color: var(--txt2); line-height: 1.7; text-wrap: pretty; }
-
-/* ─── TABLE ──────────────────────────────────────────── */
-.tbl-wrap { padding: 0 var(--outer); overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-thead th {
-  font-family: var(--mono);
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--txt3); text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--rule);
-  white-space: nowrap;
-}
-tbody td {
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--rule2);
-  color: var(--txt2); vertical-align: middle;
-}
-tbody tr:hover td { background: rgba(255,255,255,0.015); }
-tbody tr.usat { background: var(--amber-bg); }
-tbody tr.usat td { color: var(--txt); }
-tbody tr.usat td:first-child { color: var(--amber); font-weight: 700; font-family: var(--mono); }
-.tag {
-  display: inline-block; font-family: var(--mono);
-  font-size: 10px; font-weight: 700; letter-spacing: 1px;
-  padding: 2px 6px; text-transform: uppercase;
-}
-.tag.y { color: var(--green); border: 1px solid rgba(82,196,122,0.3); }
-.tag.n { color: var(--red); border: 1px solid rgba(224,87,87,0.3); }
-.tag.p { color: var(--amber); border: 1px solid rgba(232,197,71,0.3); }
-td.num { font-family: var(--mono); font-size: 12px; }
-
-/* ─── PIE DONUT (pure CSS) ───────────────────────────── */
-.donut-wrap {
-  display: flex; align-items: center; gap: 24px;
-}
-.donut-chart {
-  width: 96px; height: 96px; flex-shrink: 0;
-}
-.donut-legend { flex: 1; }
-.dl-item {
-  display: flex; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: 11px;
-  color: var(--txt2); margin-bottom: 8px;
-}
-.dl-dot { width: 8px; height: 8px; flex-shrink: 0; }
-.dl-n { color: var(--txt); font-weight: 700; margin-left: auto; }
-
-/* ─── FOOTER ─────────────────────────────────────────── */
-.footer {
-  margin-top: 64px;
-  border-top: 1px solid var(--rule);
-  padding: 20px var(--outer);
-  display: flex; flex-wrap: wrap;
-  justify-content: space-between; align-items: center; gap: 12px;
-}
-.footer-l { font-family: var(--mono); font-size: 11px; color: var(--txt3); letter-spacing: 0.5px; }
-.footer-conf {
-  font-family: var(--mono); font-size: 10px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--red); border: 1px solid currentColor; padding: 3px 10px;
-}
-
-/* ═══════════════════════════════════════════════════════
-   REVISION · 2026-06-19 — viz integrity, contrast, nav
-   ═══════════════════════════════════════════════════════ */
-
-/* keep the smallest bars (e.g. USAT 200K bron) visible */
-.bar-fill { min-width: 4px; }
-
-/* chart sub-labels + footnotes */
-.bar-sublabel {
-  font-family: var(--mono); font-size: 11px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase; color: var(--txt2);
-  margin-bottom: 12px;
-}
-.bar-subnote {
-  font-weight: 400; text-transform: none; letter-spacing: 0;
-  font-size: 11px; color: var(--txt3);
-}
-
-/* market median reference line on the price chart */
-.price-market { position: relative; }
-.median-line {
-  position: absolute; top: 26px; bottom: 4px;
-  left: calc(212px + (100% - 280px) * 0.64);
-  border-left: 1px dashed rgba(232,197,71,0.55);
-  pointer-events: none; z-index: 2;
-}
-.median-tag {
-  position: absolute; top: -4px; left: 6px;
-  font-family: var(--mono); font-size: 9px; letter-spacing: 0.5px;
-  color: var(--amber); white-space: nowrap;
-  background: rgba(9,9,15,0.65); padding: 1px 5px;
-}
-@media (max-width: 600px) {
-  .median-line { left: calc(132px + (100% - 192px) * 0.64); }
-  .median-tag { font-size: 8px; }
-}
-
-/* donut centre KPI */
-.donut-center {
-  font-family: var(--mono); font-size: 7.5px; font-weight: 700;
-  fill: var(--txt); letter-spacing: -0.3px;
-}
-
-/* fixed reading-progress indicator */
-.reading-progress {
-  position: fixed; top: 0; left: 0; height: 2px; width: 0;
-  background: var(--amber); z-index: 200;
-  transition: width 0.1s linear;
-}
-
-/* sortable data table */
-thead th { cursor: pointer; user-select: none; }
-thead th:hover { color: var(--txt2); }
-th .sort-ind { opacity: 0.45; font-size: 8px; margin-left: 5px; }
-@media (max-width: 700px) {
-  .tbl-wrap thead th:first-child,
-  .tbl-wrap tbody td:first-child {
-    position: sticky; left: 0; z-index: 1; background: var(--ink);
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .tbl-wrap tbody tr.usat td:first-child { background: #18150d; }
-}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+  /* ---------- DOSSIER HEADER ---------- */
+  header.dossier{
+    background:var(--ink);color:#EDEDE7;padding:46px 0 0;position:relative;overflow:hidden;
+  }
+  header.dossier::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.018) 38px 39px),
+      radial-gradient(120% 90% at 100% 0%,rgba(31,95,139,.35),transparent 55%);
+    pointer-events:none;
+  }
+  .doss-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;position:relative}
+  .doss-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9FB6C9}
+  .doss-tag .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E0574B;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px rgba(224,87,75,.18)}
+  .doss-ref{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7E93A8;text-align:right;line-height:1.7}
+  h1.doss{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,5.4vw,56px);
+    line-height:1.02;letter-spacing:-.015em;margin:26px 0 6px;color:#FCFCF8;position:relative;
+  }
+  h1.doss em{font-style:italic;color:#7FB0D4;font-weight:500}
+  .doss-sub{position:relative;font-size:16px;color:#B9C6D2;max-width:680px;margin:0 0 30px;line-height:1.55}
+  .doss-strip{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.1)}
+  .doss-strip .cell{background:var(--ink);padding:18px 20px}
+  .doss-strip .num{font-family:'Fraunces',serif;font-weight:700;font-size:30px;color:#FCFCF8;line-height:1}
+  .doss-strip .num small{font-size:15px;color:#7FB0D4;font-weight:600}
+  .doss-strip .lab{font-size:11.5px;color:#90A5B7;margin-top:7px;line-height:1.35;letter-spacing:.02em}
+  @media(max-width:680px){.doss-strip{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- NAV ---------- */
+  nav.toc{position:sticky;top:0;z-index:40;background:rgba(244,244,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 24px;scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;padding:6px 11px;border-radius:6px;white-space:nowrap;transition:.15s}
+  nav.toc a:hover{background:var(--paper-2);color:var(--brand)}
+  nav.toc a b{color:var(--brand);font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:54px 0 8px;border-top:1px solid transparent}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .eyebrow .blk{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.1em;color:#fff;background:var(--brand);padding:4px 10px;border-radius:5px}
+  .eyebrow .rule{height:1px;background:var(--line-strong);flex:1}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,3.7vw,36px);line-height:1.08;letter-spacing:-.012em;margin:0 0 10px}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:-.01em;margin:34px 0 12px;color:var(--ink)}
+  h4{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;margin:24px 0 8px;color:var(--brand-deep);letter-spacing:.01em}
+  p{margin:0 0 14px}
+  .lead{font-size:17.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:22px}
+  strong{font-weight:700;color:var(--ink)}
+  a.ref{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(31,95,139,.3)}
+
+  /* ---------- FAKT / XULOSA / TAVSIYA ---------- */
+  .fxt{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .fxt > div{padding:13px 17px 14px;border-left:4px solid;position:relative}
+  .fxt .tier{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+  .fxt .f{background:var(--fakt-bg);border-color:var(--fakt-edge)} .fxt .f .tier{color:var(--fakt)}
+  .fxt .x{background:var(--xulosa-bg);border-color:var(--xulosa-edge)} .fxt .x .tier{color:var(--xulosa)}
+  .fxt .t{background:var(--tavsiya-bg);border-color:var(--tavsiya-edge)} .fxt .t .tier{color:var(--tavsiya)}
+  .fxt p{margin:0;font-size:15px;line-height:1.55}
+  .fxt p + p{margin-top:7px}
+
+  .conf{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:20px;vertical-align:middle;margin-left:6px}
+  .conf.hi{background:#E4F1E8;color:#185C40;border:1px solid #9FCDB2}
+  .conf.mid{background:#FBF1D8;color:#8A5A12;border:1px solid #DCC081}
+  .conf.lo{background:#F1EEEA;color:#6B6357;border:1px solid #CFC8BC}
+
+  /* ---------- TABLES ---------- */
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;min-width:560px}
+  thead th{background:var(--ink);color:#EDEDE7;font-weight:600;text-align:left;padding:11px 13px;font-size:12px;letter-spacing:.02em;position:sticky;top:0}
+  tbody td{padding:9px 13px;border-top:1px solid var(--line)}
+  tbody tr:nth-child(even){background:var(--paper)}
+  tbody tr.usat{background:#E9F1F7}
+  tbody tr.usat td{font-weight:600;color:var(--brand-deep)}
+  td.num,th.num{font-family:'IBM Plex Mono',monospace;text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;font-family:'Inter',sans-serif}
+  .pill.g{background:#E4F1E8;color:#185C40}
+  .pill.r{background:#F6E5E3;color:#A83232}
+  .pill.y{background:#FBF1D8;color:#8A5A12}
+  .pill.b{background:#E3EEF6;color:#1F5F8B}
+
+  /* ---------- PRICE SPECTRUM ---------- */
+  .spectrum{margin:22px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px 22px 14px;box-shadow:var(--shadow)}
+  .spec-bar{position:relative;height:50px;border-radius:8px;overflow:hidden;display:flex;font-family:'IBM Plex Mono',monospace;margin:20px 0 8px}
+  .spec-seg{display:flex;flex-direction:column;justify-content:center;padding:0 12px;color:#fff;font-size:11px;line-height:1.25}
+  .spec-seg b{font-size:13px}
+  .seg-1{background:#3E7A3E;flex:1.0} .seg-2{background:#5E8A4A;flex:2.6} .seg-3{background:#B07A12;flex:1.4} .seg-4{background:#A83232;flex:2.2}
+  .usat-marker{position:absolute;top:-12px;bottom:-12px;width:3px;background:var(--brand);z-index:3}
+  .usat-marker::after{content:"USAT 19.4–22.9";position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--brand-deep);background:#E9F1F7;border:1px solid var(--brand);padding:2px 7px;border-radius:5px}
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{margin:20px 0;padding:18px 20px 18px 22px;border-radius:12px;border-left:4px solid;position:relative}
+  .callout .co-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .callout.gold{background:var(--gold-bg);border-color:var(--gold)} .callout.gold .co-tag{color:var(--gold)}
+  .callout.red{background:var(--red-bg);border-color:var(--red)} .callout.red .co-tag{color:var(--red)}
+  .callout.brand{background:#E9F1F7;border-color:var(--brand)} .callout.brand .co-tag{color:var(--brand)}
+  .callout p{margin:0 0 8px;font-size:15px} .callout p:last-child{margin:0}
+
+  /* ---------- LISTS ---------- */
+  ul.clean,ol.clean{margin:14px 0;padding-left:0;list-style:none}
+  ul.clean li,ol.clean li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+  ul.clean li:last-child,ol.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"";position:absolute;left:6px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  ol.clean{counter-reset:c}
+  ol.clean li{counter-increment:c}
+  ol.clean li::before{content:counter(c);position:absolute;left:0;top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--brand);width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+
+  /* opportunity cards */
+  .opp{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0;margin:16px 0;overflow:hidden;box-shadow:var(--shadow)}
+  .opp-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,#FBF1D8,#fff);border-bottom:1px solid var(--line)}
+  .opp-no{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--gold);flex:0 0 auto;width:34px}
+  .opp-title{font-weight:700;font-size:15.5px;color:var(--ink)}
+  .opp-body{padding:14px 18px}
+  .opp-body p{margin:0 0 9px;font-size:14.5px}
+  .opp-2nd{font-size:13.5px;color:var(--ink-soft);border-top:1px dashed var(--line-strong);padding-top:10px;margin-top:4px}
+  .opp-2nd b{color:var(--gold)}
+
+  /* script blocks */
+  .script{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0;background:#fff;box-shadow:var(--shadow)}
+  .script-head{background:var(--brand-deep);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .script-head .s-no{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9FC4DE}
+  .script-head .s-title{font-weight:700;font-size:15px}
+  .script-head .s-when{font-size:12px;color:#B9D2E5;font-family:'IBM Plex Mono',monospace}
+  .script-body{padding:16px 18px}
+  .line{margin:0 0 12px;padding-left:14px;border-left:2px solid var(--line-strong)}
+  .line .who{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:2px}
+  .line.obj .who{color:var(--red)}
+  .line p{margin:0;font-size:14.5px;line-height:1.5}
+  .line.obj{border-color:#E3B5B0}
+  .why{margin-top:12px;font-size:12.5px;color:var(--ink-soft);background:var(--paper);border-radius:8px;padding:9px 12px;font-style:italic}
+  .why b{font-style:normal;color:var(--xulosa)}
+
+  /* matrix 2x2 */
+  .matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;margin:18px 0}
+  .mq{background:#fff;padding:15px 16px;min-height:120px}
+  .mq h5{margin:0 0 8px;font-size:13px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+  .mq.win h5{color:#185C40} .mq.big h5{color:var(--brand)} .mq.fill h5{color:#8A5A12} .mq.skip h5{color:#6B6357}
+  .mq ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5}
+  .mq li{margin-bottom:4px}
+
+  /* devil */
+  .devil{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;padding:6px 20px 14px;margin:18px 0;box-shadow:var(--shadow)}
+  .devil .d{padding:12px 0;border-bottom:1px solid var(--line)}
+  .devil .d:last-child{border-bottom:none}
+  .devil .d .risk{font-weight:700;font-size:14.5px;color:var(--ink);display:block;margin-bottom:4px}
+  .devil .d .mit{font-size:13.5px;color:var(--ink-soft)}
+  .devil .d .mit b{color:var(--tavsiya)}
+
+  footer{background:var(--ink);color:#9FB6C9;padding:34px 0;margin-top:50px;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer .mono{color:#7E93A8;font-size:11.5px;line-height:1.7}
+
+  .note{font-size:13px;color:var(--ink-soft);background:var(--paper-2);border-radius:8px;padding:11px 14px;margin:14px 0}
+  hr.soft{border:none;border-top:1px solid var(--line);margin:30px 0}
+
+  /* ---------- CHART CARDS (data-storytelling) ---------- */
+  .chart-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px 16px;margin:22px 0;box-shadow:var(--shadow)}
+  .chart-card .ch-claim{font-family:'Fraunces',serif;font-weight:600;font-size:18px;line-height:1.3;color:var(--ink);margin:0 0 3px}
+  .chart-card .ch-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+  .chart-wrap{position:relative;width:100%;margin:6px 0 4px}
+  .chart-wrap.h-scatter{height:440px} .chart-wrap.h-bar{height:300px} .chart-wrap.h-donut{height:260px}
+  .chart-card .ch-take{font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;margin-top:8px;line-height:1.5}
+  .chart-card .ch-take b{color:var(--xulosa)}
+  .chart-meth{font-size:11.5px;color:#8A8378;font-style:italic;margin-top:6px}
+  .chart-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  @media(max-width:680px){.chart-duo{grid-template-columns:1fr}.chart-wrap.h-scatter{height:360px}}
+
+  /* ---------- SEGMENT ARCHETYPE CARDS ---------- */
+  .seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media(max-width:680px){.seg-grid{grid-template-columns:1fr}}
+  .seg{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 17px;box-shadow:var(--shadow);border-top:3px solid}
+  .seg.s1{border-top-color:#3E7A3E} .seg.s2{border-top-color:var(--brand)} .seg.s3{border-top-color:#B07A12} .seg.s4{border-top-color:#A83232}
+  .seg .s-name{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--ink);margin-bottom:2px}
+  .seg .s-share{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin-bottom:8px}
+  .seg .s-trait{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-bottom:8px}
+  .seg .s-play{font-size:13px;line-height:1.45;background:var(--paper);border-radius:7px;padding:8px 10px}
+  .seg .s-play b{color:var(--tavsiya)}
+
+  /* ---------- PROVENANCE / SKILLS ---------- */
+  .prov{background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:13px;color:var(--ink-soft);line-height:1.55}
+  .prov b{color:var(--ink)}
+  .prov .sk{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;background:#E3EEF6;color:var(--brand-deep);padding:1px 7px;border-radius:4px;margin:2px 3px 2px 0}
+  .mm-name{font-weight:700;color:var(--ink)} .mm-en{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brand);display:block;margin-top:1px}
+
+  @media print{
+    nav.toc{display:none}
+    body{font-size:11.5pt;background:#fff}
+    header.dossier{background:#13171F !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{padding:18px 0;page-break-inside:auto}
+    .fxt,.opp,.script,.spectrum,.callout,.tbl-wrap{page-break-inside:avoid}
+    h2,h3{page-break-after:avoid}
+  }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>if(window.Chart){Chart.defaults.animation=false;Chart.defaults.font.family="Inter, sans-serif";}</script>
 </head>
 <body>
 
-<div class="reading-progress" id="readProgress"></div>
-
-<!-- MASTHEAD -->
-<header class="masthead">
-  <div class="masthead-pub">Unicum Foundation · Razvedka Bo'limi</div>
-  <div class="masthead-right">
-    <div class="conf-seal">Maxfiy</div>
-    <div class="masthead-date mono">19.06.2026</div>
+<!-- ===================== HEADER ===================== -->
+<header class="dossier">
+  <div class="wrap">
+    <div class="doss-top">
+      <div class="doss-tag"><span class="dot"></span>Maxfiy · Ichki foydalanish uchun</div>
+      <div class="doss-ref">DOSYE: RAQOBAT-RAZVEDKA / 2026-Q3 · <b style="color:#CBD9E6">v2 — grafik tahlil</b><br>USUL: Sirli Xaridor (Mystery Shopping)<br>NAMUNA: 64 qo'ng'iroq · ~44 noyob OTM</div>
+    </div>
+    <h1 class="doss">Raqobatchilar <em>fosh bo'lgan</em><br>zaif nuqtalari</h1>
+    <p class="doss-sub">O'zbekiston xususiy oliy ta'lim bozorida 64 ta sirli qo'ng'iroq tahlili. Maqsad — raqobatchilar qayerda passiv, bir xil va himoyasiz ekanini aniqlash hamda USATning yozgi 200 000 so'mlik AI-taklifini bozorni egallash quroliga aylantirish.</p>
+    <div class="doss-strip">
+      <div class="cell"><div class="num">81<small>%</small></div><div class="lab">raqobatchi sotuvni yopa olmaydi — passiv yoki yomon</div></div>
+      <div class="cell"><div class="num">73<small>%</small></div><div class="lab">abituriyentga darhol ssilka YUBORMAYDI</div></div>
+      <div class="cell"><div class="num">34<small>%</small></div><div class="lab">bron uchun pul SO'RAMAYDI — bo'sh o'rin signali</div></div>
+      <div class="cell"><div class="num">15–60<small>×</small></div><div class="lab">USAT broni raqobatchi real minimumidan arzon</div></div>
+    </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero fade">
-  <div class="hero-kicker">Sirli Xaridor Tadqiqoti · 2026 yil bahor-yoz mavsumi</div>
-  <h1 class="hero-title">O'zbekiston Xususiy OTM<br><em>Raqobatchilar Tahlili</em></h1>
-  <p class="hero-deck">34 ta xususiy universitetga qo'ng'iroq qilindi. Operatorlar abituriyent sifatida muloqot qilib, kontrakt narxlari, qabul tartibi, avans to'lov miqdorlari va marketing taktikalarini yig'di.</p>
-  <div class="hero-stats">
-    <div class="hero-stat fade">
-      <div class="hs-num a">34</div>
-      <div class="hs-label">Tadqiq qilingan<br>universitetlar</div>
-    </div>
-    <div class="hero-stat fade">
-      <div class="hs-num b">62</div>
-      <div class="hs-label">Amalga oshirilgan<br>qo'ng'iroqlar</div>
-    </div>
-    <div class="hero-stat fade">
-      <div class="hs-num g">200K</div>
-      <div class="hs-label">USAT bronlash<br>eng past bozorda</div>
-    </div>
-    <div class="hero-stat fade">
-      <div class="hs-num r">64%</div>
-      <div class="hs-label">Raqobatchilarda<br>yotoqxona bor</div>
-    </div>
+<!-- ===================== NAV ===================== -->
+<nav class="toc"><div class="wrap">
+  <a href="#b0"><b>00</b> Ustunlar</a>
+  <a href="#b1"><b>01</b> Rezyume</a>
+  <a href="#b2"><b>02</b> Landshaft + narx</a>
+  <a href="#b3"><b>03</b> Zaifliklar</a>
+  <a href="#b4"><b>04</b> O'g'irlaymiz</a>
+  <a href="#b5"><b>05</b> Oq dog'lar</a>
+  <a href="#b6"><b>06</b> 200k qurol</a>
+  <a href="#b7"><b>07</b> Skriptlar</a>
+  <a href="#b8"><b>08</b> Reja + risklar</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ===================== BLOCK 0: COLUMN CONFIRMATION ===================== -->
+<section id="b0">
+  <div class="eyebrow"><span class="blk">00</span><span class="rule"></span></div>
+  <h2>Ustunlar tarkibi tasdiqlandi</h2>
+  <p class="lead">Excel fayldagi ustunlar 12 ta band bilan to'liq mos keldi — qo'shimcha aniqlovchi savollarsiz hisobotni chiqaraman. Quyida moslik va qabul qilingan qarorlar.</p>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Faylda</th><th>Band</th><th>Holati</th></tr></thead>
+    <tbody>
+      <tr><td>«Отметка времени»</td><td>— (xizmat)</td><td><span class="pill b">vaqt belgisi</span></td></tr>
+      <tr><td>1. USAT operatorining ismi</td><td>1 — Operator</td><td><span class="pill g">100% to'liq</span></td></tr>
+      <tr><td>2. Qaysi universitet bilan gaplashyapsiz</td><td>2 — Raqobatchi</td><td><span class="pill g">100%</span></td></tr>
+      <tr><td>3. Telefon raqami</td><td>3 — Telefon</td><td><span class="pill g">100%</span></td></tr>
+      <tr><td>4. Xorijiy til va adabiyot</td><td>4 — Til narxi/shakli</td><td><span class="pill g">100%</span></td></tr>
+      <tr><td>5. Iqtisod / Dasturiy injiniring</td><td>5 — Iqt/IT narxi</td><td><span class="pill g">100%</span></td></tr>
+      <tr><td>6. Talaba bo'lish zanjiri + ssilka</td><td>6 — Voronka/ssilka</td><td><span class="pill y">to'liq, sifat notekis</span></td></tr>
+      <tr><td>7. Imtihon va Ball</td><td>7 — Imtihon/ball</td><td><span class="pill y">ayrim joyda noaniq</span></td></tr>
+      <tr><td>8. Joy band qilish (Bron)</td><td>8 — Bron</td><td><span class="pill r">real minimal ko'p joyda undirilmagan</span></td></tr>
+      <tr><td>9. Chegirma va Grantlar</td><td>9 — Chegirma/grant</td><td><span class="pill g">to'liq</span></td></tr>
+      <tr><td>10. Yotoqxona muammosi</td><td>10 — Yotoqxona</td><td><span class="pill g">to'liq</span></td></tr>
+      <tr><td>11. E'tirozlar bilan ishlash</td><td>11 — E'tiroz</td><td><span class="pill g">to'liq</span></td></tr>
+      <tr><td>12. Eng yoqqan taktika</td><td>12 — Taktika</td><td><span class="pill g">to'liq</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Qabul qilingan 3 ta qaror (taxmin emas, shaffof tanlov)</h4>
+  <ol class="clean">
+    <li><strong>USATning o'z 2 ta yozuvi</strong> (11 va 61-satr: «USAT» / «Usat») raqobatchi emas, <strong>baza (benchmark)</strong> sifatida ishlatiladi — narxlari kontekstdagi ma'lumotga (Til 19.4 / Iqt 22.9 / bron 200k) to'liq mos.</li>
+    <li><strong>Sof tibbiyot institutlari</strong> (Impuls, Farmatsevtika TTI, Central Asian Medical — 5 ta yozuv) Til va Iqt/IT yo'nalishlarini taklif qilmaydi. Ular asosiy narx-matritsadan chiqarildi, lekin yotoqxona, bron va taktika tahlilida saqlandi.</li>
+    <li><strong>Valyuta:</strong> aksariyat narx so'mda. Bir nechta OTM dollarda kotirovka qildi (Farg'ona Koreya XU — 1900$, KIUF — 1500$/500$ bron). Bular so'mlik statistikaga aralashtirilmadi, alohida belgilandi.</li>
+  </ol>
+  <p class="note"><strong>Eslatma:</strong> ~57 ta nom satri imlo farqlari bilan yozilgan (masalan «Japan digital university» va «Japan digital universiteti», «IT Park University» va «IT park universiteti»). Normallashtirilganda taxminan 44 ta noyob OTM chiqadi — buyurtmadagi «~34» raqamiga yaqin.</p>
+
+  <div class="prov">
+    <b>Metodologiya va qo'llanilgan freymvorklar (v2).</b> Ushbu qayta yig'ilgan versiyada quyidagi tahliliy freymvorklar qo'llanildi:
+    <span class="sk">competitor-profiling</span> — pozitsion karta va «faktlar ustun» tamoyili;
+    <span class="sk">segmentation-analysis</span> — raqobatchi arxetiplari va ularning ulushi;
+    <span class="sk">data-storytelling</span> — har grafik bitta sarlavha-da'voni ko'taradi;
+    <span class="sk">marketing-psychology</span> — 200k mexanikasi nomlangan kognitiv modellar bilan asoslandi;
+    <span class="sk">visualize</span> — interaktiv Chart.js grafikalari (tooltip, accessibility).
+    Barcha grafiklar 64 satrdan hisoblangan haqiqiy koordinatalarga quriladi — to'qib chiqarilgan raqam yo'q; metodika har grafik tagida ko'rsatilgan.
   </div>
 </section>
 
-<!-- USAT PROFILE -->
-<div class="usat-strip fade">
-  <div class="usat-cell">
-    <div class="uc-label">USAT · IT kunduzgi</div>
-    <div class="uc-val">19.4</div>
-    <div class="uc-sub">mln so'm / yil</div>
-  </div>
-  <div class="usat-cell">
-    <div class="uc-label">USAT · Iqtisod kunduzgi</div>
-    <div class="uc-val">22.9</div>
-    <div class="uc-sub">mln so'm / yil</div>
-  </div>
-  <div class="usat-cell">
-    <div class="uc-label">Bron to'lov</div>
-    <div class="uc-val" style="color:var(--green)">200K</div>
-    <div class="uc-sub">bozordagi minimumi</div>
-  </div>
-  <div class="usat-cell">
-    <div class="uc-label">Kirish bali</div>
-    <div class="uc-val">66.3</div>
-    <div class="uc-sub">online · 3 urinish</div>
-  </div>
-  <div class="usat-cell">
-    <div class="uc-label">Chegirma</div>
-    <div class="uc-val">1M+</div>
-    <div class="uc-sub">100% to'lov + 1-10%</div>
-  </div>
-  <div class="usat-cell">
-    <div class="uc-label">Yotoqxona</div>
-    <div class="uc-val" style="color:var(--red)">Yo'q</div>
-    <div class="uc-sub">ijara topishga yordam</div>
-  </div>
-</div>
+<!-- ===================== BLOCK 1: EXECUTIVE SUMMARY ===================== -->
+<section id="b1">
+  <div class="eyebrow"><span class="blk">01</span><span class="rule"></span></div>
+  <h2>Boshqaruv uchun rezyume</h2>
+  <p class="lead">Bir jumlada: bozor sotuvni bilmaydi. Raqobatchilarning 81%i passiv yoki yomon sotadi, 73%i abituriyentga ssilkani ham yubormaydi, e'tirozlarga deyarli barchasi bir xil javob beradi. USATning g'alabasi mahsulotda emas — <strong>tezlik, sotuv intizomi va 200k taklifning aqlli joylanishida</strong>.</p>
 
-<!-- SECTION 01: CONTRACT PRICES -->
-<div class="sec-header fade">
-  <div class="sec-n">01</div>
-  <div class="sec-title">Kontrakt Narxlari · kunduzgi, mln so'm</div>
-  <div class="sec-rule"></div>
-</div>
+  <h3>Asosiy topilmalar</h3>
+  <ol class="clean">
+    <li><strong>Sotuv vakuumi.</strong> 62 ta raqobatchi yozuvidan 50%i passiv («faqat men so'radim, u javob berdi»), 31%i yomon (ma'lumotsiz, qo'pol, «erkak operator pisand qilmay gapirdi»), atigi <strong>19%i faol sotdi</strong>. <span class="conf hi">ishonch: yuqori</span></li>
+    <li><strong>Voronka friktsiyasi.</strong> 73% darhol ssilka yubormadi — abituriyentni «google'dan jdu.uz ni yozing» deb o'ziga qidirtirdi (Japan Digital, Digital Univ). Faqat 21% TG/SMS orqali zudlik bilan ssilka berdi. <span class="conf hi">yuqori</span></li>
+    <li><strong>Bron xaosi.</strong> 55% katta oldindan to'lov so'raydi (real minimal median ≈ 3 mln, ayrimlari 9–12 mln!), 34% esa bron uchun <strong>umuman pul so'ramaydi</strong> — bu o'rinlar bo'shligini fosh qiladi. USATning 200k = bozorning eng past, eng aqlli kirish to'sig'i. <span class="conf hi">yuqori</span></li>
+    <li><strong>E'tiroz ishlashning monotonligi.</strong> Deyarli har bir OTM «litsenziyamiz bor / 31-modda / diplom o'tadi» deydi. Hech kim abituriyentning chuqur «ishga joylasholmayman» qo'rquvini real dalil bilan yopmaydi. Bu — ochiq nish. <span class="conf hi">yuqori</span></li>
+    <li><strong>Narx anchori.</strong> USAT IT (19.4) bozor medianasidan (18) atigi ~8%, Til (19.4) ~14% qimmat — premium emas, «o'rta-yuqori». Iqtisod (22.9) esa premium zonada — bu yerda qiymat asoslash shart. <span class="conf mid">o'rta</span></li>
+    <li><strong>Yotoqxona ochligi.</strong> 24% raqobatchida yotoqxona muammosi (yo'q yoki «vakil bilan gaplashing»). Viloyat abituriyenti uchun kritik. USAT o'zida ham yotoqxonasi yo'q (topib beradi) — bu zaiflikni darhol yopish kerak. <span class="conf hi">yuqori</span></li>
+    <li><strong>Kuchli taktikalar mavjud, lekin tarqoq.</strong> Erta to'lov = arzon narx «laddering»i (Buxoro Innov.Tibbiyot), defitsit («joy to'lib qoladi» — Oriental), reciprocity + urgency (Digital), outcome-proof («85% talaba $1–2 mln topadi» — PDP). Bularni tizimli o'g'irlash mumkin. <span class="conf mid">o'rta</span></li>
+  </ol>
 
-<div class="bar-section fade" id="price-bars">
-  <div class="bar-sublabel">Bozor segmenti — raqobat to'plami · 0–25 mln</div>
-  <div class="price-market">
-    <div class="chart-axis">
-      <span class="axis-tick">0</span>
-      <span class="axis-tick">5</span>
-      <span class="axis-tick">10</span>
-      <span class="axis-tick">15</span>
-      <span class="axis-tick">20</span>
-      <span class="axis-tick">25 mln</span>
-    </div>
-    <div class="median-line" aria-hidden="true"><span class="median-tag">Raqobatchilar mediani ~16 mln</span></div>
-    <div class="bar-chart" id="priceChartMarket"></div>
+  <h3>Eng katta ta'sirli top-5 tavsiya</h3>
+  <div class="callout brand">
+    <span class="co-tag">Direktor 2 daqiqada o'qiydi</span>
+    <p><strong>1. «60 daqiqa qoidasi».</strong> Har bir lidga 60 daqiqa ichida shaxsiy Telegram ssilka + 20 soniyalik ovozli xabar. Bu bitta harakat 73% raqobatchini darhol ortda qoldiradi. <span class="pill g">tez g'alaba</span></p>
+    <p><strong>2. 200k ni qayta brendlash.</strong> «Bron» emas — «iyul–avgust uchun 2 oylik AI + Soft Skills ta'lim». Sunk-cost lock-in skripti bilan. <span class="pill g">tez g'alaba</span></p>
+    <p><strong>3. E'tiroz kitobi.</strong> Diplom / yotoqxona / narx uchun 3 ta yopuvchi skript — chunki raqobatchilar bu yerda bir xil va kuchsiz (07-blok). <span class="pill g">tez g'alaba</span></p>
+    <p><strong>4. Yotoqxona-transfer paketi.</strong> «Hamkor turar joy + transfer + xavfsizlik» paketi (Buxoro PXTI avtobus modelini o'g'irlab) — viloyat segmentini egallaydi. <span class="pill y">strategik</span></p>
+    <p><strong>5. Iyul–avgust ushlab turish ritmi.</strong> Haftalik progress + mini-sertifikat + eslatma — DTM/grant kutish davrida abituriyentni USATda mental ushlab turish. <span class="pill y">strategik</span></p>
   </div>
-  <div class="spacer-lg"></div>
-  <div class="bar-sublabel">Premium segment · 26+ mln <span class="bar-subnote">— boshqa narx toifasi, USAT raqobat to'plamidan tashqari</span></div>
-  <div class="chart-axis">
-    <span class="axis-tick">0</span>
-    <span class="axis-tick">15</span>
-    <span class="axis-tick">30</span>
-    <span class="axis-tick">45</span>
-    <span class="axis-tick">60 mln</span>
-  </div>
-  <div class="bar-chart" id="priceChartPremium"></div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
 
-<!-- SECTION 02: BRON + DORM -->
-<div class="sec-header fade">
-  <div class="sec-n">02</div>
-  <div class="sec-title">Oldindan To'lov (Bron) va Yotoqxona</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="two-col fade">
-  <div class="col-panel">
-    <div class="col-eyebrow">Avans to'lov</div>
-    <div class="col-heading">Bronlash / Avans</div>
-    <div class="col-sub">Universitetlar qancha oldindan so'raydi — mln so'm</div>
-    <div class="chart-axis">
-      <span class="axis-tick">0</span>
-      <span class="axis-tick">3</span>
-      <span class="axis-tick">6</span>
-      <span class="axis-tick">9</span>
-      <span class="axis-tick">12 mln</span>
-    </div>
-    <div id="bronChart" class="bar-chart"></div>
+  <h3>Ma'lumot sifati va operatorlar ishi</h3>
+  <p><strong>To'liq joylar:</strong> universitet nomi, telefon, ikki yo'nalish narxi, e'tiroz va taktika maydonlari 100% to'ldirilgan — yaxshi qamrov.</p>
+  <p><strong>Bo'shliqlar va operator xatolari:</strong></p>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>8-band (Bron) — ko'pchilik operator «25% to'lash kerak» deb yozgan, lekin «agar imkonim cheklangan bo'lsa, bugun atigi qanchaga joyni ushlab turasiz?» deb bosim o'tkazib <strong>real minimalni undirmagan</strong>. Faqat ~6 operator «so'radim, X rad etdi» deb aniq belgilagan (masalan Japan Digital: 9.475 so'radi → 2 mlnga rozi). Ayrim yozuvlar bir so'zlik («yoq», «odatiy»).</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>Eng strategik maydon (raqobatchining haqiqiy bosimi va bo'sh o'rinlari) eng kam undirilgan. «25%» — bu e'lon qilingan narx, real moslashuvchanlik emas. Demak bron bo'yicha bozorning moslashuvchanligi haqiqatda biz ko'rganimizdan ham yuqori bo'lishi mumkin.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>Keyingi sirli xarid uchun: (a) Bron savolida <strong>ikki bosqichli bosim</strong> majburiy — «minimal qancha?» → «undan ham kamiga bo'ladimi, bugun pulim chegaralangan?»; (b) standart forma + har maydonga <strong>minimal so'z chegarasi</strong> va «aniq raqam» majburiy katakcha; (c) ssilka kelgan/kelmaganini va <strong>necha daqiqada</strong> kelganini aniq belgilash; (d) zaif yozuvlar uchun sifat nazorati (QA) — bir so'zlik javoblar qaytariladi.</p></div>
   </div>
-  <div class="col-panel">
-    <div class="col-eyebrow">Yashash xarajati</div>
-    <div class="col-heading">Yotoqxona Narxlari</div>
-    <div class="col-sub">Oyiga, ming so'm — arzon (yashil) → qimmat (qizil)</div>
-    <div class="chart-axis">
-      <span class="axis-tick">0</span>
-      <span class="axis-tick">500</span>
-      <span class="axis-tick">1000</span>
-      <span class="axis-tick">1500K</span>
-    </div>
-    <div id="dormChart" class="bar-chart"></div>
-    <div class="bar-subnote" style="margin-top:10px">* British Management 3000K — shkaladan tashqari (kasb-hunar emas, premium)</div>
-  </div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
+</section>
 
-<!-- SECTION 03: EXAM SCORES + DISTRIBUTION -->
-<div class="sec-header fade">
-  <div class="sec-n">03</div>
-  <div class="sec-title">Kirish Ballari va Qabul Tuzilishi</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="two-col fade">
-  <div class="col-panel">
-    <div class="col-eyebrow">Minimal kirish bali</div>
-    <div class="col-heading">Imtihon Ballari</div>
-    <div class="col-sub">Ichki imtihon bo'yicha — bali past uni osonroq kirsa bo'ladi</div>
-    <div class="chart-axis">
-      <span class="axis-tick">0</span>
-      <span class="axis-tick">20</span>
-      <span class="axis-tick">40</span>
-      <span class="axis-tick">60</span>
-      <span class="axis-tick">80 ball</span>
-    </div>
-    <div id="ballChart" class="bar-chart"></div>
-    <div class="bar-subnote" style="margin-top:10px">* KIUF, JDU, Digital, Amerika Texno — boshqa baholash tizimi (100+ / DTM)</div>
-  </div>
-  <div class="col-panel" style="display:flex;flex-direction:column;gap:32px">
-    <div>
-      <div class="col-eyebrow">Yotoqxona holati</div>
-      <div class="col-heading" style="margin-bottom:16px">34 universitetdan</div>
-      <div class="donut-wrap">
-        <svg class="donut-chart" viewBox="0 0 36 36" role="img" aria-label="Yotoqxona holati donut">
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1E2636" stroke-width="3.8"/>
-          <!-- 22/34 = 64.7% green, 8/34 = 23.5% red, 4/34 = 11.8% amber -->
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#52C47A" stroke-width="3.8"
-            stroke-dasharray="64.7 35.3" stroke-dashoffset="25"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E05757" stroke-width="3.8"
-            stroke-dasharray="23.5 76.5" stroke-dashoffset="-39.7"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E8C547" stroke-width="3.8"
-            stroke-dasharray="11.8 88.2" stroke-dashoffset="-63.2"/>
-          <text x="18" y="18.4" text-anchor="middle" dominant-baseline="central" class="donut-center">64%</text>
-        </svg>
-        <div class="donut-legend">
-          <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div>O'z yotoqxonasi bor<span class="dl-n">22</span></div>
-          <div class="dl-item"><div class="dl-dot" style="background:var(--red)"></div>Yotoqxona yo'q<span class="dl-n">8</span></div>
-          <div class="dl-item"><div class="dl-dot" style="background:var(--amber)"></div>Yordam beradi<span class="dl-n">4</span></div>
-        </div>
-      </div>
-    </div>
-    <div style="border-top:1px solid var(--rule2); padding-top:24px">
-      <div class="col-eyebrow">Qabul jarayoni</div>
-      <div class="col-heading" style="margin-bottom:16px">Qanday usulda qabul</div>
-      <div class="donut-wrap">
-        <svg class="donut-chart" viewBox="0 0 36 36" role="img" aria-label="Qabul turi donut">
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1E2636" stroke-width="3.8"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#4B9AF5" stroke-width="3.8"
-            stroke-dasharray="41.2 58.8" stroke-dashoffset="25"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#3A4558" stroke-width="3.8"
-            stroke-dasharray="29.4 70.6" stroke-dashoffset="-16.2"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E8C547" stroke-width="3.8"
-            stroke-dasharray="20.6 79.4" stroke-dashoffset="-45.6"/>
-          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#52C47A" stroke-width="3.8"
-            stroke-dasharray="8.8 91.2" stroke-dashoffset="-66.2"/>
-          <text x="18" y="18.4" text-anchor="middle" dominant-baseline="central" class="donut-center">41%</text>
-        </svg>
-        <div class="donut-legend">
-          <div class="dl-item"><div class="dl-dot" style="background:var(--blue)"></div>Online imtihon<span class="dl-n">14</span></div>
-          <div class="dl-item"><div class="dl-dot" style="background:#3A4558"></div>Offline imtihon<span class="dl-n">10</span></div>
-          <div class="dl-item"><div class="dl-dot" style="background:var(--amber)"></div>Suhbat / imtihonsiz<span class="dl-n">7</span></div>
-          <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div>DTM bilan<span class="dl-n">3</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
+<!-- ===================== BLOCK 2: LANDSCAPE + PRICE ===================== -->
+<section id="b2">
+  <div class="eyebrow"><span class="blk">02</span><span class="rule"></span></div>
+  <h2>Raqobatchilar landshafti va narx matritsasi</h2>
+  <p class="lead">Bozor to'rt narx tabaqasiga bo'linadi. USAT «o'rta-premium» chegarasida turadi — eng arzon ham, eng qimmat ham emas. Bu — «o'rtacha narx, yuqori qiymat» pozitsiyasi uchun ideal joy.</p>
 
-<!-- SECTION 04: MATRIX -->
-<div class="sec-header fade">
-  <div class="sec-n">04</div>
-  <div class="sec-title">USAT Pozitsiyalash Matritsasi</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="matrix fade">
-  <div class="matrix-inner">
-    <div class="matrix-col">
-      <div class="matrix-head s">+ Kuchli Tomonlar</div>
-      <div class="matrix-item">
-        <div class="mi-tick s">[+]</div>
-        <div class="mi-text">
-          <strong>Bozordagi eng past bron — 200K so'm</strong>
-          <span>IT Park 12 MLN so'raydi — bu USAT'dan 60 barobar ko'p. Perfect 300K, Mehnat 500K so'raydi. Bu argument qo'ng'iroqning birinchi minutida ishlashi kerak.</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick s">[+]</div>
-        <div class="mi-text">
-          <strong>Online imtihon + 3 urinish imkoni</strong>
-          <span>Ko'pchilik raqobatchilar offline yoki bitta urinish beradi. USAT abituriyentga geografik va psixologik jihatdan qulayroq.</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick s">[+]</div>
-        <div class="mi-text">
-          <strong>Call-center sifati ustunlik yaratishi mumkin</strong>
-          <span>70%+ raqobatchi operatorlar passiv — faqat savolga javob beradi. USAT aktiv follow-up va Telegram strategiyasi bilan ajralib chiqishi mumkin.</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick s">[+]</div>
-        <div class="mi-text">
-          <strong>4 ga bo'lib to'lash imkoniyati</strong>
-          <span>Ko'pchilik to'liq yoki 25% oldindan talab qiladi. USAT 200K boshlang'ich to'lov bilan barcha ijtimoiy qatlamlar uchun kirish imkonini ochadi.</span>
-        </div>
-      </div>
+  <h3>Narx spektri — kunduzgi kontrakt (mln so'm)</h3>
+  <div class="spectrum">
+    <div class="spec-bar">
+      <div class="spec-seg seg-1"><b>Byudjet</b>11–13 mln</div>
+      <div class="spec-seg seg-2"><b>O'rta</b>14–19 mln</div>
+      <div class="spec-seg seg-3"><b>Premium</b>20–28 mln</div>
+      <div class="spec-seg seg-4"><b>Lyuks / xalqaro</b>37–81 mln</div>
+      <div class="usat-marker" style="left:46%"></div>
     </div>
-    <div class="matrix-col">
-      <div class="matrix-head w">- Zaif Tomonlar / Xavflar</div>
-      <div class="matrix-item">
-        <div class="mi-tick w">[-]</div>
-        <div class="mi-text">
-          <strong>Yotoqxona yo'q — kritik muammo</strong>
-          <span>34 universitetdan 22 tasida o'z yotoqxonasi bor (64%). Viloyatlik abituriyentlar uchun bu hal qiluvchi omil. JDU, ALFRAGANUS, Ma'mun — hammasi o'z yotoqxonasini "sotadi".</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick w">[-]</div>
-        <div class="mi-text">
-          <strong>Narx bozordan 20–40% yuqori</strong>
-          <span>Bozor o'rtachasi 15–18 mln. USAT 19.4–22.9 mln. Narx ustunligi yo'q — sifat, kadrlar, kelajak daromadi argumenti kerak. Raqobatchilar bu bo'shliqni "qimmat = sifatsiz" deb to'ldiradi.</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick w">[-]</div>
-        <div class="mi-text">
-          <strong>Kirish bali ko'pchilikning yuqorida</strong>
-          <span>USAT 66.3 ball talab qiladi. Ko'pchiligi 56–60 da qabul qiladi yoki umuman imtihonsiz. Bu maqsadli auditoriyani toraytirishi mumkin.</span>
-        </div>
-      </div>
-      <div class="matrix-item">
-        <div class="mi-tick w">[-]</div>
-        <div class="mi-text">
-          <strong>Aktiv sotish strategiyasi hali shakllanmagan</strong>
-          <span>USAT operatori baholash vaqtida faqat savollarga javob berdi — o'zi jalb qilmadi, Telegram follow-up qilmadi. Bu raqobat kurashida zaif nuqta.</span>
-        </div>
-      </div>
-    </div>
+    <p style="font-size:13px;color:var(--ink-soft);margin:14px 0 0">
+      <strong>Byudjet:</strong> ATMU 11.5 · Osiyo Tex 11 · Iqt-pedagogika 12 &nbsp;|&nbsp;
+      <strong>O'rta:</strong> Navoiy/Beruniy 15 · Ma'mun/Angren/Buxoro 16 · Osiyo Xalqaro/Oriental 17 · Alfraganus 18–19 &nbsp;|&nbsp;
+      <strong>Premium:</strong> ISFT 20.6 · Diplomat 22 · USAT Iqt 22.9 · Millat Umidi 28 &nbsp;|&nbsp;
+      <strong>Lyuks:</strong> Japan Digital 37.9 · Digital 38–81 · British Mgmt 40 · Amerika Tex 49.3
+    </p>
   </div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
 
-<!-- SECTION 05: TACTICS -->
-<div class="sec-header fade">
-  <div class="sec-n">05</div>
-  <div class="sec-title">O'g'irlashimiz Kerak bo'lgan Taktikalar</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="tactics fade">
-  <div class="tactic-row">
-    <div class="tactic-n">01</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">Buxoro Tibbiyot</div>
-      <div class="tactic-cat">Vaqt bosimi</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">Muddatli narx oshishi — sun'iy shoshilinchlik</div>
-      <div class="tactic-desc">"1-iyulgacha 10.9 mln, keyin 14.9 mln" — aniq muddatli narx oshishi abituriyentni hozir qaror qilishga majbur qiladi. Narxni pasaytirmasdan urgency yaratishning eng samarali usuli. USAT ham "shu hafta ro'yxatdan o'tsangiz, online kurs bepul" tarzida qo'llashi mumkin.</div>
-    </div>
+  <div class="chart-card">
+    <div class="ch-label">Pozitsion karta · narx × sotuv-servis</div>
+    <div class="ch-claim">Premium narx zonasida yuqori-servis maydoni deyarli bo'sh — USAT uchun ochiq darvoza</div>
+    <div class="chart-wrap h-scatter"><canvas id="cPos" role="img" aria-label="Raqobatchilar narx (mln so'm) va sotuv-servis indeksi bo'yicha tarqoq grafik. Premium narxli OTMlar past servis ko'rsatadi; yuqori-narx yuqori-servis kvadrati bo'sh."></canvas></div>
+    <div class="ch-take"><b>O'qish:</b> o'ng tomon (qimmat) + yuqori (yaxshi servis) kvadrati deyarli bo'sh. Premium narxdagi raqobatchilar — IT Park, Diplomat, Japan Digital, PDP, Amerika Tex — servisda pastda (1–3 ball). USAT (22.9 mln, 4.6 ball) allaqachon premium tengdoshlaridan yuqorida, lekin yuqori-o'ng burchakni egallashga keng yo'l bor: tezlik + sotuv intizomi indeksni 8+ ga ko'taradi va USATni bozorda yolg'iz qoldiradi.</div>
+    <div class="chart-meth">Servis indeksi (0–10) = sotuv mahorati (0–5) + ssilka tezligi (0–3.5) + yotoqxona yechimi (0–1.5). Nuqtalar — imlo bo'yicha normallashtirilgan ~30 OTM (bir nechta qo'ng'irog'i bo'lganlar o'rtachasi). Lyuks chetlatma (Digital 81) asosiy ko'rinishdan chiqarilgan.</div>
   </div>
-  <div class="tactic-row">
-    <div class="tactic-n">02</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">Impuls · Osiyo Xalqaro</div>
-      <div class="tactic-cat">Aktiv follow-up</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">Qo'ng'iroq paytida Telegram'ga o'tkazish</div>
-      <div class="tactic-desc">"Pasportingizni yuboring, men sizni ro'yxatga olib qo'yaman" — gaplashayotgan paytda darhol Telegram'ga o'tkazib hujjat so'rash. Jarayon boshlangach talaba qolish ehtimoli keskin oshadi. USAT'da har qo'ng'iroq "Telegram'ga o'ting + registratsiya linki" bilan yakunlanishi kerak.</div>
-    </div>
-  </div>
-  <div class="tactic-row">
-    <div class="tactic-n">03</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">Central Asian · Osiyo Xalqaro</div>
-      <div class="tactic-cat">Avtomatik material</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">Qo'ng'iroq paytida SMS/link yuborish</div>
-      <div class="tactic-desc">Gaplashayotgan paytda Telegram'ga registratsiya linki va to'liq ma'lumot paketi (litsenziya, yotoqxona muqobili, narxlar, foto) yuborish. Abituriyent chiqib ketsa ham uning telefonida material qoladi — qayta o'ylashga material bor.</div>
-    </div>
-  </div>
-  <div class="tactic-row">
-    <div class="tactic-n">04</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">Digital University</div>
-      <div class="tactic-cat">Aspiratsion sotish</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">Kelajakdagi daromadni sotish — narxni oqlash</div>
-      <div class="tactic-desc">"3 diplom, xalqaro sertifikat, 85% talaba bitirmasdan ish topadi" — faqat narx emas, kelajakdagi daromad va imkoniyatni taqqoslab tushuntirish. USAT uchun bu aynan narxni oqlash argumenti: "Biz 22.9 mln olamiz, lekin sizni Toshkentning top kompaniyalariga tayyorlaymiz."</div>
-    </div>
-  </div>
-  <div class="tactic-row">
-    <div class="tactic-n">05</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">Oriental · Ijtimoiy Fanlar</div>
-      <div class="tactic-cat">Tanqislik effekti</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">"Joylar soni cheklangan" — sun'iy tanqislik</div>
-      <div class="tactic-desc">"Joyingiz to'lib qoladi, hozir band qilasizmi?" — hech qanday to'lov so'ramasdan, faqat joy so'zi bilan shoshilinchlik. Operator qayta-qayta so'radi. USAT 200K bron bilan bu taktikayi birlashtirishi: "200K bilan joyni bugun band qiling, haftaga o'rin qolmasa kerak."</div>
-    </div>
-  </div>
-  <div class="tactic-row">
-    <div class="tactic-n">06</div>
-    <div class="tactic-who">
-      <div class="tactic-uni">JDU · Digital</div>
-      <div class="tactic-cat">Paket chegirma</div>
-    </div>
-    <div class="tactic-body">
-      <div class="tactic-title">Oldindan to'lovga bonuslar ulash</div>
-      <div class="tactic-desc">JDU: "25% avans to'lasangiz — 3 oy yotoqxona va yapon tili kursi bepul." Digital: "10 mln oldindan to'lasangiz — 3 oy yotoqxona tekin." USAT: "Shu hafta ro'yxatdan o'tsangiz + 200K bron to'lasangiz — online kurs platformasiga 3 oylik kirish bepul" kabi paket yaratish mumkin.</div>
-    </div>
-  </div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
 
-<!-- SECTION 06: INSIGHTS -->
-<div class="sec-header fade">
-  <div class="sec-n">06</div>
-  <div class="sec-title">Asosiy Xulosalar</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="insights fade">
-  <div class="insight-row green">
-    <div class="insight-n">01</div>
-    <div class="insight-body">
-      <div class="insight-title">200K so'm bron — USAT'ning eng kuchli qurol</div>
-      <div class="insight-text">IT Park 12 MLN, JDU 9.475 MLN, EMU 3.35 MLN so'raydi. USAT 200K bilan bozordagi eng past avans to'loviga ega. Bu fakt har bir qo'ng'iroqning birinchi minutida — hatto narxdan oldin — aytilishi kerak.</div>
-    </div>
-  </div>
-  <div class="insight-row a">
-    <div class="insight-n">02</div>
-    <div class="insight-body">
-      <div class="insight-title">Bozor o'rtachasi 15–18 MLN — USAT 20–40% qimmatroq</div>
-      <div class="insight-text">Iqtisod/IT kunduzgi yo'nalishida bozor markazi 15–18 MLN. USAT narx bo'yicha premium segmentda. Narx ustunligi yo'q — pedagog sifati, xalqaro akkreditatsiya, kelajak ish imkoni argumentlari joriy etilishi kerak.</div>
-    </div>
-  </div>
-  <div class="insight-row r">
-    <div class="insight-n">03</div>
-    <div class="insight-body">
-      <div class="insight-title">Yotoqxona yo'q — eng kritik zaifliq</div>
-      <div class="insight-text">34 universitetdan 22 tasida o'z yotoqxonasi bor. USAT faqat ijara topishga yordam beradi. Viloyatlik abituriyentlar (Samarqand, Farg'ona, Xorazm) uchun bu hal qiluvchi omil. Yotoqxona parterlik bitimi yoki mahsus kvartira bazasi zarur.</div>
-    </div>
-  </div>
-  <div class="insight-row b">
-    <div class="insight-n">04</div>
-    <div class="insight-body">
-      <div class="insight-title">70% raqobatchi passiv operator — bu imkoniyat</div>
-      <div class="insight-text">Baholash davomida ko'pchilik universitetlar operatorlari faqat savolga javob berdi: jalb qilmadi, Telegram'ga taklif qilmadi, ma'lumot yurmadi. USAT call-center standartini "aktiv konversiya" modeliga o'tkazsa, bu katta ustunlikka aylanadi.</div>
-    </div>
-  </div>
-  <div class="insight-row green">
-    <div class="insight-n">05</div>
-    <div class="insight-body">
-      <div class="insight-title">66.3 ball — "sifat signali" sifatida tarihlash</div>
-      <div class="insight-text">Ko'pchilik raqobatchi 56–60 da yoki imtihonsiz qabul qiladi. USAT 66.3 ball talab qiladi — bu toraytiruvchi omil bo'lishi mumkin, lekin "biz faqat eng tayyorlarni olamiz" deb to'g'ri tarihlansa, premium brand qurishda foydali.</div>
-    </div>
-  </div>
-  <div class="insight-row a">
-    <div class="insight-n">06</div>
-    <div class="insight-body">
-      <div class="insight-title">Paket chegirma tizimi raqobatda ortda qolmoqda</div>
-      <div class="insight-text">JDU 25% avans to'lasa 3 oy yotoqxona va til kursi tekin beradi. Buxoro Tibbiyot vaqt limiti qo'yadi. USAT chegirma tizimi sodda va o'tkinchi. Muddatli, bonusli, shartli chegirma paketlari kiritish foydali.</div>
-    </div>
-  </div>
-</div>
-<div class="spacer-xl"></div>
-<div class="rule"></div>
-
-<!-- SECTION 07: DATA TABLE -->
-<div class="sec-header fade">
-  <div class="sec-n">07</div>
-  <div class="sec-title">To'liq Taqqoslama Jadvali</div>
-  <div class="sec-rule"></div>
-</div>
-<div class="tbl-wrap fade">
-  <table>
-    <thead>
-      <tr>
-        <th>Universitet</th>
-        <th>Kontrakt kunduzgi</th>
-        <th>Bron / Avans</th>
-        <th>Kirish bali</th>
-        <th>Yotoqxona</th>
-        <th>Qabul turi</th>
-      </tr>
-    </thead>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>Yo'nalish</th><th class="num">Min</th><th class="num">Mediana</th><th class="num">Max</th><th class="num">USAT</th><th>USAT pozitsiyasi</th>
+    </tr></thead>
     <tbody>
-      <tr class="usat">
-        <td>★ USAT</td>
-        <td class="num amber">19.4 / 22.9 MLN</td>
-        <td class="num green">200 000 so'm</td>
-        <td>66.3 (online)</td>
-        <td><span class="tag p">Yordam</span></td>
-        <td>Online</td>
-      </tr>
-      <tr><td>ALFRAGANUS</td><td class="num">19 / 17 mln</td><td class="num">25% ≈4.75M</td><td>56.7 offline</td><td><span class="tag y">Bor · 1.3M</span></td><td>Offline</td></tr>
-      <tr><td>Japan Digital (JDU)</td><td class="num amber">37.9 mln</td><td class="num">9.475 mln</td><td>200 ball</td><td><span class="tag y">Bor · 700-900K</span></td><td>Online</td></tr>
-      <tr><td>British Management</td><td class="num amber">40 mln</td><td class="num">Keyin</td><td>IELTS 5.5+</td><td><span class="tag y">Bor · 3M</span></td><td>IELTS</td></tr>
-      <tr><td>Ipak Yo'li</td><td class="num">16 / 14 mln</td><td class="num">25% keyin</td><td>56.7</td><td><span class="tag y">Bor · 500K</span></td><td>Online/Offline</td></tr>
-      <tr><td>Mehnat Akademiyasi</td><td class="num">20 / 18 mln</td><td class="num">500 000</td><td>56 ball</td><td><span class="tag y">Bor · 500K</span></td><td>Test</td></tr>
-      <tr><td>Diplomat</td><td class="num">19.9 mln</td><td class="num">Keyin</td><td>30 ball</td><td><span class="tag n">Yo'q</span></td><td>Online</td></tr>
-      <tr><td>ATMU</td><td class="num green">11.5 / 13 mln</td><td class="num green">0 so'm</td><td><span class="tag y">Imtihonsiz</span></td><td><span class="tag y">Bor · 200-250K</span></td><td>Imtihonsiz</td></tr>
-      <tr><td>EMU University</td><td class="num">16.75 mln</td><td class="num">3.35 mln (20%)</td><td>54 (suhbat)</td><td><span class="tag y">Bor · 800K</span></td><td>Suhbat</td></tr>
-      <tr><td>Ijtimoiy va Siyosiy Fanlar</td><td class="num">18 / 16 mln</td><td class="num">1 mln</td><td>Oddiy savollar</td><td><span class="tag y">Bor · 600K</span></td><td>Ichki</td></tr>
-      <tr><td>Amerika Texno Univ</td><td class="num amber">49.28 mln (4 yil)</td><td class="num">5 mln</td><td>400 (DTM)</td><td><span class="tag p">Yordam</span></td><td>DTM</td></tr>
-      <tr><td>Buxoro Innovatsiyalar</td><td class="num">16 mln</td><td class="num">2 mln</td><td>80–140</td><td><span class="tag y">Bor · 450K</span></td><td>Online</td></tr>
-      <tr><td>Central Asian Univ</td><td class="num amber">58 mln</td><td class="num">25% ≈14.5M</td><td>Online/Offline</td><td><span class="tag y">Bor · 1.25M</span></td><td>Online/Offline</td></tr>
-      <tr><td>Ma'mun Universiteti</td><td class="num">16 / 15 mln</td><td class="num">25% sentabrda</td><td><span class="tag y">Imtihonsiz</span></td><td><span class="tag y">Bor · 300K</span></td><td>Suhbat</td></tr>
-      <tr><td>Osiyo Texnologiyalar</td><td class="num green">11 mln</td><td class="num green">0</td><td>DTM</td><td><span class="tag y">Bor · 350-400K</span></td><td>DTM</td></tr>
-      <tr><td>Osiyo Xalqaro</td><td class="num">17–18 mln</td><td class="num">0 (4 ga bo'lib)</td><td>60 ball</td><td><span class="tag y">Bor · 300-500K</span></td><td>Online/Offline</td></tr>
-      <tr><td>Abu Rayhon Beruniy</td><td class="num">15 / 14 mln</td><td class="num">1.5 mln</td><td>63 ball</td><td><span class="tag n">Yo'q</span></td><td>Online</td></tr>
-      <tr><td>Millat Umidi (CIU)</td><td class="num">18 mln</td><td class="num">Keyin</td><td>Sertifikat</td><td><span class="tag n">Yo'q</span></td><td>Sertifikat</td></tr>
-      <tr><td>Iqtisodiyot va Pedagogika</td><td class="num green">12 mln</td><td class="num">25% (3 mln)</td><td>56.7</td><td><span class="tag y">Bor</span></td><td>Online/Offline</td></tr>
-      <tr><td>Perfect Universiteti</td><td class="num">18.5 / 14 mln</td><td class="num">300 000</td><td>60+</td><td><span class="tag y">Bor · 800-900K</span></td><td>Online/Offline</td></tr>
-      <tr><td>Digital University</td><td class="num">18 / 38 mln</td><td class="num">0–1 mln</td><td>200+</td><td><span class="tag y">Bor · 800K</span></td><td>Online</td></tr>
-      <tr><td>KIUF (Koreya)</td><td class="num">≈14 mln ($1500)</td><td class="num">$500</td><td>120 (suhbat)</td><td><span class="tag y">Bor · 400K</span></td><td>Suhbat</td></tr>
-      <tr><td>Navoiy Innovatsiyalar</td><td class="num">15 / 14 mln</td><td class="num green">0</td><td>56.7</td><td><span class="tag y">Bor</span></td><td>Online</td></tr>
-      <tr><td>IT Park University</td><td class="num">25.4 mln</td><td class="num red">12 mln</td><td>60% (online)</td><td><span class="tag n">Yo'q (faqat online)</span></td><td>Online</td></tr>
-      <tr><td>PDP University</td><td class="num">≈39 mln</td><td class="num">0</td><td>50–100</td><td><span class="tag y">Bor · 700-800K</span></td><td>Offline</td></tr>
-      <tr><td>Angren Universiteti</td><td class="num">16 mln</td><td class="num">25%</td><td>50+ (grant 120+)</td><td><span class="tag p">Yordam</span></td><td>Offline</td></tr>
-      <tr><td>Aniq Fanlar Univ</td><td class="num">18.5 mln</td><td class="num">25%</td><td>70+</td><td><span class="tag p">Yordam</span></td><td>Online</td></tr>
-      <tr><td>Buxoro Tibbiyot</td><td class="num green">10.9–14.9 mln</td><td class="num">500K–1 mln</td><td>50+</td><td><span class="tag y">Bor · 400K</span></td><td>Online</td></tr>
-      <tr><td>Oriental</td><td class="num">20 / 18 mln</td><td class="num green">0 (keyin)</td><td>56.6 offline</td><td><span class="tag y">Bor · 500K</span></td><td>Offline</td></tr>
-      <tr><td>ISFT</td><td class="num">18.9 mln</td><td class="num green">0</td><td>70 / 56.1</td><td><span class="tag p">Yordam</span></td><td>Online/Offline</td></tr>
-      <tr><td>Buxpxti</td><td class="num">16 mln</td><td class="num">25%</td><td>Suhbat</td><td><span class="tag y">Bor · 400K</span></td><td>Offline/Suhbat</td></tr>
-      <tr><td>Impuls (tibbiyot)</td><td class="num">31 mln</td><td class="num">Imtihondan keyin</td><td>60 ball</td><td><span class="tag y">Bor · 400-700K</span></td><td>Offline</td></tr>
-      <tr><td>Farmatsevtika</td><td class="num muted">—</td><td class="num red">50%</td><td><span class="tag y">Imtihonsiz</span></td><td><span class="tag y">Bor · 790K-1.09M</span></td><td>Suhbat</td></tr>
+      <tr><td>Xorijiy til (kunduzgi)</td><td class="num">11</td><td class="num">17</td><td class="num">54</td><td class="num">19.4</td><td><span class="pill y">medianadan ~14% yuqori</span></td></tr>
+      <tr><td>Iqtisod / IT (kunduzgi)</td><td class="num">10.9</td><td class="num">18</td><td class="num">81</td><td class="num">22.9 / 19.4</td><td><span class="pill r">Iqt premium · IT ~8% yuqori</span></td></tr>
     </tbody>
-  </table>
-</div>
-<div class="spacer-xl"></div>
+  </table></div>
+  <p class="note">n = 35 (Til) va 48 (Iqt/IT) raqobatchi qiymati. USAT bazasidan tashqari. Tibbiyot institutlari va dollar kotirovkalar chiqarilgan.</p>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-l">© 2026 Unicum Foundation · Iqtisodiy Razvedka Bo'limi · Toshkent, O'zbekiston</div>
-  <div class="footer-conf">Maxfiy Hujjat</div>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>USAT IT narxi (19.4) bozor medianasiga deyarli teng (18); Iqtisod (22.9) esa premium zonada, byudjet segmentidan (11–13) ikki baravar qimmat.</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>USAT byudjet abituriyenti uchun raqobatlasha olmaydi va kerak emas — 11 mln'lik ATMU bilan narx urushiga kirsa, brendni arzonlashtiradi. USATning maydoni — narxni emas, <strong>qiymatni</strong> (professor o'qituvchilar, AI-platforma, sharoit) sotadigan «o'rta-premium» segment.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>Iqtisod (22.9) uchun narxni hech qachon yolg'iz aytmang — har doim «...lekin bu summaga professor darajasidagi o'qituvchilar, AI + Soft Skills platformasi va [sharoit] kiradi» bilan o'rab bering. Narxni qiymat ichida «yashiring», raqobatchi kabi quruq raqam tashlamang.</p></div>
+  </div>
+
+  <h3>Raqobatchi arxetiplari — kim haqiqiy raqib, kim emas</h3>
+  <p class="lead" style="font-size:15px">Pozitsion karta raqobatchilarni 4 ta strategik guruhga ajratadi. Har biriga USATning aniq «o'yini» bor — barchasi bilan bir xil kurashish resursni isrof qiladi.</p>
+  <div class="seg-grid">
+    <div class="seg s1">
+      <div class="s-name">1 · Arzon-zaif</div>
+      <div class="s-share">≈28% maydon · narx ≤16 mln, passiv/yomon sotuv</div>
+      <div class="s-trait">Osiyo Tex, Iqt-pedagogika, Ma'mun, Beruniy, Buxoro PXTI, Angren va boshqalar. Arzon, lekin ssilka yubormaydi, faqat savolga javob beradi.</div>
+      <div class="s-play"><b>USAT o'yini:</b> e'tibor bermaslik. Bu USAT mijozi emas; narx urushiga kirsa brendni arzonlashtiradi. Faqat «arzon = sifatsiz» kontrastini eslatish kifoya.</div>
+    </div>
+    <div class="seg s2">
+      <div class="s-name">2 · Premium-sust</div>
+      <div class="s-share">≈31% maydon · narx 16–28 mln, past servis</div>
+      <div class="s-trait">Diplomat, IT Park, Japan Digital, PDP, British Mgmt, Amerika Tex. USAT bilan bir narx tabaqasida, lekin ssilka yo'q, sotuv passiv yoki qo'pol.</div>
+      <div class="s-play"><b>USAT o'yini:</b> ASOSIY JANG MAYDONI. Bir xil narx, lekin USAT tezlik + AI-platforma + servis bilan ularni darhol ortda qoldiradi. Eng oson va eng ko'p g'alaba shu yerda.</div>
+    </div>
+    <div class="seg s3">
+      <div class="s-name">3 · Tez-kuchli</div>
+      <div class="s-share">≈24% maydon · har narxda, kuchli sotuv + tez ssilka</div>
+      <div class="s-trait">Aniq fanlar (3 daqiqa ssilka!), Oriental, Ijt.siyosiy, Digital, ATMU, Osiyo Xalqaro. Faol jalb qiladi, defitsit/grant ilgaklari ishlatadi.</div>
+      <div class="s-play"><b>USAT o'yini:</b> HAQIQIY RAQIB. Ularni o'rganing va ijroda tenglashing — taktikalarini 04-blokda «o'g'irlaymiz». Past baholash xato bo'ladi.</div>
+    </div>
+    <div class="seg s4">
+      <div class="s-name">4 · Lyuks-xalqaro</div>
+      <div class="s-share">≈21% maydon · 28+ mln, dollar, IELTS to'siqlari</div>
+      <div class="s-trait">Digital (81), Amerika Tex (49), British Mgmt (40), Koreya XU / KIUF (dollar). IELTS 5.5–7.5 talab; boshqa narx va auditoriya.</div>
+      <div class="s-play"><b>USAT o'yini:</b> boshqa bozor — asosan e'tibor bermaslik. Faqat «bir xil sifat, dollarsiz va IELTS-siz» kontrasti USAT foydasiga ishlaydi.</div>
+    </div>
+  </div>
+  <p class="chart-meth">Arxetip ulushlari 29 ta narxi ma'lum noyob OTM bo'yicha (USAT bazasidan tashqari). Ayrim OTM ikki guruh chegarasida turadi (masalan Central Asian — ham qimmat, ham kuchli sotuvchi); vakili nomlar keltirilgan.</p>
+
+  <h3>Xizmat darajasi: ssilka tezligi (eng o'tkir o'lcham)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Toifa</th><th class="num">Ulush</th><th>Kim</th><th>USAT uchun ma'no</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill r">Ssilka umuman yubormadi</span></td><td class="num">73%</td><td>Aksariyat · «o'zingiz saytdan qidiring»</td><td>Lidni yo'qotadi, CPA oshadi</td></tr>
+      <tr><td><span class="pill g">Darhol TG/SMS</span></td><td class="num">21%</td><td>Aniq fanlar (3 daqiqa!), Central Asian (SMS 3700), Navoiy, Oriental (Bitrix), ATMU, Iqt-pedagogika</td><td>Yagona haqiqiy raqobat shu yerda</td></tr>
+      <tr><td><span class="pill y">Va'da berdi, kelmadi</span></td><td class="num">3%</td><td>Alfraganus/ATU, Amerika Tex</td><td>Ishonchni o'ldiradi</td></tr>
+      <tr><td><span class="pill b">Faqat sayt (self-service)</span></td><td class="num">3%</td><td>Digital, Alfraganus</td><td>Insoniy aloqa yo'q</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout gold">
+    <span class="co-tag">Eng arzon, eng tez g'alaba</span>
+    <p>Bozorda ssilka tezligi bo'yicha yetakchilar kam (faqat ~21%), va ular ham faqat «havola tashlash» bilan cheklanadi — ovozli xabar yoki shaxsiy izoh yo'q. USAT <strong>60 daqiqa ichida ssilka + ovozli xabar + ism bilan murojaat</strong> qilsa, ushbu o'lchamda darhol №1 bo'ladi. Bu deyarli pul talab qilmaydi — faqat operator intizomi.</p>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 3: WEAKNESSES ===================== -->
+<section id="b3">
+  <div class="eyebrow"><span class="blk">03</span><span class="rule"></span></div>
+  <h2>Raqobatchilarning zaif tomonlari va ko'r nuqtalari</h2>
+  <p class="lead">To'rt darajada zaiflik: voronka friktsiyasi, infratuzilma ochligi, e'tirozning bir xilligi va operator madaniyati. Har biri USAT uchun ochiq eshik.</p>
+
+  <div class="chart-card">
+    <div class="ch-label">Sotuv mahorati · 62 raqobatchi yozuvi</div>
+    <div class="ch-claim">Har 5 ta raqobatchidan 4tasi sotuvni yopa olmaydi</div>
+    <div class="chart-wrap h-bar"><canvas id="cSell" role="img" aria-label="Sotuv mahorati ustun grafigi: passiv 50%, yomon yoki qo'pol 31%, kuchli 19%."></canvas></div>
+    <div class="ch-take"><b>O'qish:</b> faqat 19% operator faol jalb qiladi; 81% yo passiv (faqat savolga javob), yo yomon (ma'lumotsiz/qo'pol). USAT uchun bu — mahsulotni o'zgartirmasdan ham ustun chiqish imkoni: <b>oddiy sotuv intizomi 81%ni ortda qoldiradi.</b></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="ch-label">Ssilka/voronka tezligi · 62 yozuv</div>
+    <div class="ch-claim">73% abituriyentga havolani ham yubormaydi — «o'zingiz qidiring»</div>
+    <div class="chart-wrap h-bar"><canvas id="cLink" role="img" aria-label="Ssilka tezligi ustun grafigi: ssilka yubormadi 73%, darhol TG yoki SMS 21%, va'da berdi-kelmadi 3%, faqat sayt 3%."></canvas></div>
+    <div class="ch-take"><b>O'qish:</b> faqat 21% darhol TG/SMS havola yuboradi — va ular ham quruq havola tashlaydi, ovozli xabar yo'q. USAT 60 daqiqada havola + ovozli xabar + ism bilan murojaat qilsa, bu o'lchamda <b>deyarli pulsiz №1 bo'ladi.</b></div>
+  </div>
+
+  <h3>3.1 — Zanjir va friktsiya: abituriyent hayotini qiyinlashtirish</h3>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>Japan Digital va Digital University operatorlari ssilka bermay, «google'dan jdu.uz ni yozing, o'zingiz ro'yxatdan o'ting» dedi (33, 23-satr). Bir nechta OTM 200–400 ball talab qiladi (Japan Digital, Amerika Tex 400), lekin ayni paytda «testimiz juda sodda, maktab sistemasidan» deydi (2-satr) — qarama-qarshilik.</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>Abituriyentni o'ziga ish qildirish (DIY voronka) lid yo'qotadi: har bir qo'shimcha qadam — chiqib ketish nuqtasi. «400 ball» raqami qo'rqitadi, keyin «sodda» deyish ishonchni buzadi — abituriyent chalkashadi va tark etadi.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>USAT teskari ishlaydi: <strong>«Hech narsa qidirmang — men hozir sizga shaxsiy havola yuboraman, 2 daqiqada ro'yxatdan o'tasiz»</strong>. Imtihon haqida hech qachon qo'rqinchli raqam (ball) bilan boshlamang — avval «kafolatlangan o'rin», keyin yumshoq imtihon.</p></div>
+  </div>
+
+  <h3>3.2 — Infratuzilma ochligi: yotoqxona</h3>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>Yotoqxonasi yo'q yoki «vakil bilan gaplashing» deganlar: IT Park University, Abu Rayhon Beruniy, Millat Umidi CIU, ISFT, Amerika Tex (24%). Yotoqxonasi borlar ham faqat «narx» (300–900 ming) aytadi — xavfsizlik, transfer, sharoit haqida gapirmaydi. Istisno: Buxoro PXTI «avtobus yo'lga qo'yilgan, dars boshlanishiga olib keladi» dedi (47-satr).</p></div>
+    <div class="x"><span class="tier">Xulosa <span class="conf hi">yuqori</span></span><p>Bu — <strong>kritik zaiflik</strong>. Viloyatdan keladigan abituriyent uchun «qayerda yashayman?» savoli «kontrakt qancha?» dan kam emas. Hech kim bu qo'rquvni to'liq yopmaydi — bozor bu maydonni butunlay bo'sh qoldirgan.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>USATda o'z yotoqxonasi yo'q (topib beradi) — bu zaiflikni darhol yopish kerak. Buxoro PXTI avtobus modelini o'g'irlab, <strong>«Stress-siz ko'chish» paketi</strong> tuzing: tekshirilgan hamkor turar joylar ro'yxati + narx + transfer + ota-onaga xavfsizlik kafolati. Buni 05-blokda imkoniyat sifatida kengaytirdim.</p></div>
+  </div>
+
+  <div class="chart-duo">
+    <div class="chart-card" style="margin:0">
+      <div class="ch-label">Yotoqxona · 62 yozuv</div>
+      <div class="ch-claim" style="font-size:16px">76% «bor» deydi — lekin faqat narx aytadi</div>
+      <div class="chart-wrap h-donut"><canvas id="cDorm" role="img" aria-label="Yotoqxona donut grafigi: bor 76%, ijara topib beradi 13%, yo'q 11%."></canvas></div>
+      <div class="ch-take" style="font-size:12.5px"><b>O'qish:</b> «bor» degan 76% ham xavfsizlik, transfer, sharoit haqida gapirmaydi — faqat 300–900 ming narx. Demak «yotoqxona bor» emas, «paket xizmat» bilan farqlanish bo'sh maydon.</div>
+    </div>
+    <div class="chart-card" style="margin:0">
+      <div class="ch-label">Joy band qilish (bron) · 62 yozuv</div>
+      <div class="ch-claim" style="font-size:16px">34% bron uchun pul ham so'ramaydi</div>
+      <div class="chart-wrap h-donut"><canvas id="cBron" role="img" aria-label="Bron donut grafigi: pul talab qiladi 55%, pul so'ramaydi 34%, imtihon-first/mujmal 10%, noaniq 2%."></canvas></div>
+      <div class="ch-take" style="font-size:12.5px"><b>O'qish:</b> pul so'ramaslik — to'lgan o'rinlar emas, <b>bo'sh o'rinlar signali</b>. USATning 200k broni 15–60× arzon, lekin «jiddiy qadam» sifatida joylangani uchun bo'sh emas, balki sifatli lid filtri vazifasini bajaradi.</div>
+    </div>
+  </div>
+
+  <h3>3.3 — Zaif e'tiroz ishlash</h3>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>«Diplom o'tadimi?» savoliga deyarli BARCHA OTM bir xil javob berdi: «litsenziyamiz bor / 31-modda / davlat tan oladi / butun Osiyoga o'tadi». Ko'pchilik bu yerda to'xtaydi. Ayrimlari halol bo'ldi-yu, zaif chiqdi: Buxoro PXTI «ish bilan ta'minlab beramiz deb aytolmaymiz» (47), Millat Umidi CIU «kafolat bermadi» (34), Digital «yopilib ketmasligiga kafolat yo'q» (35). PDP esa dalilsiz da'vo qildi: «85% talabamiz $1–2 mln topyapti» (44).</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>Bu — bozordagi <strong>eng katta bo'sh nish</strong>. Abituriyentning haqiqiy qo'rquvi «diplom qog'oz o'tadimi» emas, balki <strong>«4 yildan keyin ishga joylasholamanmi?»</strong>. Hech kim bu qo'rquvni real dalil bilan yopmaydi — faqat litsenziya qog'ozini ko'rsatadi yoki dalilsiz raqam tashlaydi.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>USAT bu yerda ustun chiqadi: litsenziya + <strong>real outcome dalillari</strong> (bitiruvchi karyera misollari, hamkor kompaniyalar) + <strong>«AI + Soft Skills sertifikati»</strong> — «sizning farzandingiz nafaqat diplom, balki bugun ish bozori talab qiladigan ko'nikmani oladi». Bu argument bilan biz raqobatchining quruq «litsenziya bor» javobidan ikki bosqich yuqorida turamiz.</p></div>
+  </div>
+
+  <h3>3.4 — Operator madaniyati (mijoz tajribasi)</h3>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>31% yozuvda salbiy operator tajribasi: «qo'pol, baland tonda bosim o'tkazdi, chuqur-chuqur nafas olib» (Beruniy, 18), «pisand qilmay gapirdi» (IT Park, 38), «oldi shovqun, nima deb ko'ndirishni bilmaydi» (Iqt-pedagogika, 37), «dovdirab qoldi» (EMU, 52), «erkak operator, yo'nalish so'ramay sotdi» (Diplomat, 6). Bir nechta hatto gaplashayotgan joyida telefonni o'chirdi.</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>Mahsulot bir xil bo'lganda, mijoz tajribasi qaror qiluvchi omilga aylanadi. Qo'pol yoki ma'lumotsiz operator — abituriyentni va uning ota-onasini darhol qo'rqitadi, ayniqsa qaror oilada qabul qilinganda.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>USAT operatorlarini <strong>muloyimlik + kompetentlik</strong> bo'yicha standartlashtiring. Eng kuchli farqlovchi — «savol bermasimdan oldin u javobni bilardi» hissi. Ovoz ohangi, ismni eslab qolish, hech qachon bosim emas — maslahatchi pozitsiyasi (07-blokdagi skriptlar shu ruhda).</p></div>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 4: STEAL LIBRARY ===================== -->
+<section id="b4">
+  <div class="eyebrow"><span class="blk">04</span><span class="rule"></span></div>
+  <h2>«Raqobatchidan o'g'irlaymiz» — eng yaxshi amaliyotlar kutubxonasi</h2>
+  <p class="lead">12-band tahlilidan ajratilgan ishlaydigan nutq modullari va psixologik usullar. Har biri aniq satrdan olingan va USATga moslashtirilgan.</p>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Usul</th><th>Manba (satr)</th><th>Nima ishladi</th><th>USAT moslashtiruvi</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Defitsit / FOMO</strong></td><td>Oriental (59)</td>
+        <td>«Joyingiz to'lib qoladi, joylar soni cheklangan, band qilib qo'yasizmi?»</td>
+        <td>Haqiqiy ma'lumotga asoslang: «AI guruhida [N] o'rin qoldi, iyul oqimi to'lyapti»</td>
+      </tr>
+      <tr>
+        <td><strong>Narx «laddering»i</strong></td><td>Buxoro Innov.Tibbiyot (41), Aniq fanlar (55)</td>
+        <td>«1-iyulgacha 22 mln, 1-avgustda 24, ... oktyabrdan 32.3 mln» — aniq sana-narx jadvali</td>
+        <td>200k bilan birlashtiring: «bugun joyni mahkamlasangiz, [erta to'lov chegirmasi] ham kafolatlanadi»</td>
+      </tr>
+      <tr>
+        <td><strong>Reciprocity + urgency</strong></td><td>Digital (35)</td>
+        <td>«2 kun ichida 2 mln to'lasangiz, yana 2 mln chegirma» + ota-ona seminari + vaucherlar</td>
+        <td>«Bugun ro'yxatdan o'tsangiz, AI platformaga darhol kirish ochiladi — 1-darsni ertaga ko'rasiz»</td>
+      </tr>
+      <tr>
+        <td><strong>Bundling (paket)</strong></td><td>Digital (23)</td>
+        <td>«Oldindan 10 mln to'lasa — 3 oy yotoqxona + 3 oy yapon tili kursi TEKIN»</td>
+        <td>USAT taklifi tabiiy paket: 200k → 2 oylik AI+Soft Skills. Lekin kirish 50× arzon</td>
+      </tr>
+      <tr>
+        <td><strong>Outcome / social proof</strong></td><td>PDP (44), Osiyo Xalqaro (25/48)</td>
+        <td>«85% talabamiz bitirmasdan $1–2 mln topyapti» · «AQSH bilan qo'shma diplom, o'z bog'cha-maktab»</td>
+        <td>USAT KUCHLIROQ chiqishi mumkin — chunki <strong>real dalil</strong> beradi (raqobatchi dalilsiz da'vo qiladi)</td>
+      </tr>
+      <tr>
+        <td><strong>Issiq, qat'iy follow-up</strong></td><td>Impuls (7)</td>
+        <td>TG'dan qayta-qayta yozish, «pasportingizni yuboring, ro'yxatga olib qo'yaman», «ota-onangiz bilan o'zim gaplashaman»</td>
+        <td>Yengil ritm bilan (kuniga 1, bezor qilmay): «havola ochildimi? Yordam kerakmi?»</td>
+      </tr>
+      <tr>
+        <td><strong>Lock-in (sunk cost)</strong></td><td>Ijt.siyosiy (12)</td>
+        <td>«OTMga kirsangiz ham pulingiz qaytmaydi» — yo'qotishdan qo'rqitish</td>
+        <td>USAT buni <strong>insonparvar</strong> qiladi: «200k yo'qolmaydi — kirsangiz summadan ayiriladi, kirmasangiz ham 2 oy bilim qoladi»</td>
+      </tr>
+      <tr>
+        <td><strong>Qurolsizlantiruvchi halollik</strong></td><td>Buxoro PXTI (47)</td>
+        <td>Kamchiliklarni ochiq aytib ishonch qozonish («ish kafolati bera olmaymiz, lekin...»)</td>
+        <td>Halollik + yopuvchi harakatni birlashtiring (raqobatchi halol bo'ldi, lekin sotuvni yopmadi)</td>
+      </tr>
+      <tr>
+        <td><strong>Anchoring (vaucher)</strong></td><td>Osiyo Tex (60), Digital (35)</td>
+        <td>«10 mln'lik / 2–3 mln'lik vaucher beramiz» — yuqori raqamni anchor qilish</td>
+        <td>AI kursining real bozor qiymatini ko'rsating: «bu 2 oylik kurs alohida [X] turardi — siz uni 200k'ga olyapsiz»</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout brand">
+    <span class="co-tag">Asosiy o'g'irlik</span>
+    <p>Eng kuchli ikkita usul birga ishlatilsa portlovchi bo'ladi: <strong>(a) narx laddering</strong> (erta harakat = arzon) + <strong>(b) sunk-cost lock-in</strong> (200k yo'qolmaydi). USAT bularni birlashtirib, raqobatchining «katta bron so'rab lidni qo'rqitish» modeliga to'liq qarama-qarshi pozitsiya quradi: <strong>past kirish + real qiymat + insonparvar ushlab turish</strong>.</p>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 5: WHITE SPACES ===================== -->
+<section id="b5">
+  <div class="eyebrow"><span class="blk">05</span><span class="rule"></span></div>
+  <h2>Oq dog'lar — yashirin imkoniyatlar</h2>
+  <p class="lead">Bozorda deyarli hech kim qilmaydigan yoki yomon qiladigan narsa — USAT uchun ochiq eshik. Yuzaki emas, ikkinchi darajali xulosalar bilan: «X arzon» emas, balki «X ning xatti-harakati nimani fosh qiladi va USAT buni qanday ishlatishi mumkin».</p>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">1</div><div class="opp-title">Tezlik nishi — birinchi 60 daqiqa</div></div>
+    <div class="opp-body">
+      <p>73% raqobatchi darhol ssilka bermaydi; bergan 21% ham faqat quruq havola tashlaydi. USAT 60 daqiqa ichida shaxsiy ssilka + ovozli xabar bilan «g'amxo'r» universitet bo'lib ajraladi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Tezlik faqat qulaylik emas — u «bu yerda meni inson sifatida qadrlashadi» signalini beradi. Bu signal narx sezgirligini pasaytiradi: tez va shaxsiy javob olgan abituriyent 1–2 mln qimmatroq kontraktni ham qabul qiladi, chunki u xizmatni his qildi. Friktsiya esa eng arzon raqobatchini ham «sovuq» qiladi.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">2</div><div class="opp-title">«Bron pulsizlar» — fosh bo'lgan bo'sh o'rinlar</div></div>
+    <div class="opp-body">
+      <p>34% bron uchun pul so'ramaydi, ayrimlari esa «9.475 mln so'radim — 2 mlnga rozi bo'ldi» (Japan Digital, 2-satr) yoki «5 mln — 500 ming bo'ladimi?» savoliga oxir-oqibat egiladi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Bron narxining keskin tushishi yoki bepulligi — bu o'rinlar to'lmaganini va talab yetishmasligini <b>fosh qiladi</b>. USAT bu signalni razvedka sifatida ishlatadi: bu OTM'lardan kelgan yoki ularni ko'rib chiqayotgan abituriyentga — «ular sizni shunchaki raqamga aylantirib, joyni to'ldirmoqchi; biz esa sizni bugundan real ta'limga jalb qilamiz» degan pozitsiyani egallaydi.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">3</div><div class="opp-title">«Tushlik soat» — iyul–avgust o'lik davri</div></div>
+    <div class="opp-body">
+      <p>Imtihondan keyin (iyun oxiri) DTM/grant natijasigacha (avgust) BARCHA universitetlar abituriyent bilan aloqani yo'qotadi. Hech kim bu davrda hech qanday qiymat bermaydi — faqat «pulingizni to'lab qo'ying» deydi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Bu — bozordagi eng katta vaqt-bo'shliq. USATning 2 oylik AI platformasi aynan shu o'lik davrni egallaydi — <b>hech kim qilmaydigan narsa</b>. Bu nafaqat ushlab turish quroli, balki «boshqalar sizni unutdi, biz siz bilan ishladik» degan kuchli farqlovchi hikoya.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">4</div><div class="opp-title">Yotoqxona + transfer paketi nishi</div></div>
+    <div class="opp-body">
+      <p>24% yotoqxonasiz; bor bo'lganlar ham faqat narx aytadi. Hech kim «to'liq turar joy + transfer + xavfsizlik» paketini sotmaydi (faqat Buxoro PXTI avtobus tilga oldi).</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> To'lov qarorini ko'pincha ota-ona qiladi, va ota-onaning №1 qo'rquvi «mening farzandim begona shaharda qayerda, qanday yashaydi?». Bu hissiy qo'rquvni yopgan universitet narxdan qat'i nazar yutadi. USAT «Stress-siz ko'chish» paketi bilan butun viloyat segmentini egallaydi.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">5</div><div class="opp-title">Karyera / outcome kafolati nishi</div></div>
+    <div class="opp-body">
+      <p>Deyarli hech kim «ishga joylashish» qo'rquvini real dalil bilan yopmaydi — faqat litsenziya ko'rsatadi yoki PDP kabi dalilsiz «$1–2 mln» da'vo qiladi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Bozor bu yerda «da'vo» bilan ishlaydi, «dalil» bilan emas. Birinchi bo'lib real bitiruvchi-karyera dalillari + AI+Soft Skills sertifikatini taqdim etgan USAT, ishonchsizlikni ishonchga aylantiradi. Bu — eng kuchsiz raqobat maydoni, demak eng yuqori rentabellik.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">6</div><div class="opp-title">Ota-ona — qaror qabul qiluvchi nishi</div></div>
+    <div class="opp-body">
+      <p>Faqat 2 OTM ota-onani jarayonga qo'shadi: Digital (35 — ota-ona seminari + vaucher), Impuls (7 — «ota-onangiz bilan o'zim gaplashaman»). Qolganlar faqat abituriyent bilan gaplashadi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Pulni to'laydigan odam — ko'pincha ota-ona, lekin sotuv unga emas, farzandga qaratilgan. Bu — strukturaviy xato. USAT «ota-ona uchun 15 daqiqalik qo'ng'iroq» (AI ta'lim qiymati + xavfsizlik + karyera) bilan to'g'ridan-to'g'ri qaror qabul qiluvchini ishontiradi va raqobatchini chetlab o'tadi.</p>
+    </div>
+  </div>
+
+  <div class="opp">
+    <div class="opp-head"><div class="opp-no">7</div><div class="opp-title">Shaffof narx-qiymat nishi</div></div>
+    <div class="opp-body">
+      <p>Ko'p OTM narxni yashiradi yoki «imtihondan keyin aytamiz» deydi (PDP 50, Diplomat 63, Amerika Tex). Bu ishonchsizlik tug'diradi va abituriyentni asabiylashtiradi.</p>
+      <p class="opp-2nd"><b>2-darajali xulosa:</b> Narxni yashirish — zaiflik belgisi sifatida o'qiladi («demak qimmat, aytishga uyaladi»). USAT to'liq shaffof narx + «200k bugun = 2 oylik real ta'lim, kelsangiz summadan ayiriladi» hisob-kitobi bilan ishonch quradi. Shaffoflik bu bozorda kamyob, demak farqlovchi.</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <span class="co-tag">Bonus nish · imtihon qo'rquvi</span>
+    <p>Ko'p OTM 56–70 yoki hatto 200–400 ball talab qiladi, lekin keyin «testimiz oson» deydi — qarama-qarshi va chalkash. USAT <strong>«kafolatlangan o'rin + past, tushunarli kirish to'sig'i»</strong> bilan imtihon qo'rquvini kamaytirib, ikkilanayotgan abituriyentni darhol harakatga undaydi.</p>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 6: 200K WEAPON ===================== -->
+<section id="b6">
+  <div class="eyebrow"><span class="blk">06</span><span class="rule"></span></div>
+  <h2>USAT strategik quroli: 200 000 so'mlik taklifni integratsiya</h2>
+  <p class="lead">Raqobatchilar bron uchun median 3 mln (ba'zilari 9–12 mln) so'raydi va evaziga qog'oz shartnomadan boshqa hech narsa bermaydi. USAT 200k = 15–60 baravar arzon, va evaziga 2 oylik real AI + Soft Skills ta'lim. Bu — asimmetriya.</p>
+
+  <h3>6.1 — Bron bo'yicha pozitsiyalash</h3>
+  <div class="fxt">
+    <div class="f"><span class="tier">Fakt</span><p>Bron uchun real minimal summalar (ma'lum bo'lganlar): 0.5, 1, 1.5, 2, 3, 4, 5, 6, hatto 9.475 va 12 mln. Mediana ≈ 3 mln. Evaziga — faqat «joyingiz band» yozuvi. USAT broni = 200 000 so'm + 2 oylik kurs.</p></div>
+    <div class="x"><span class="tier">Xulosa</span><p>USAT mutlaqo boshqa kategoriyada o'ynaydi. Raqobatchi «to'lov to'sig'i» sotadi; USAT «boshlang'ich qiymat» sotadi. Bu solishtirishni abituriyent ongida ochiq qilish kerak.</p></div>
+    <div class="t"><span class="tier">Tavsiya — asosiy freym</span><p><strong>«Siz joy bron qilmayapsiz. Siz iyul–avgustda kelajagingizga sarmoya kirityapsiz — va u allaqachon, bugundan ishlay boshlaydi. Boshqalar sizdan 3–5 million so'rab, evaziga bitta qog'oz beradi. Biz 200 mingga real 2 oylik AI va Soft Skills ta'limini beramiz — bu pul ham yo'qolmaydi, kontraktdan ayiriladi.»</strong></p></div>
+  </div>
+
+  <h3>6.2 — Abituriyentni «vakuumda» ushlab turish (iyul–avgust)</h3>
+  <div class="callout brand">
+    <span class="co-tag">Ushlab turish ritmi — mexanika</span>
+    <p><strong>Dushanba:</strong> yangi dars eslatmasi (push/TG). <strong>Payshanba:</strong> «siz [X]% tugatdingiz» progress xabari. <strong>Har modul oxirida:</strong> mini-sertifikat + tabrik. <strong>2 haftada bir:</strong> jonli Q&A yoki mentor xabari.</p>
+    <p>Avgustda DTM natijasi kelganda abituriyent allaqachon 6–8 hafta USAT ekotizimida — darslar, progress, sertifikatlar, mentor bilan. Bu yerdan «chiqib ketish» psixologik jihatdan qimmat: tanish muhit, sarflagan vaqt, olingan ko'nikma.</p>
+  </div>
+  <div class="fxt">
+    <div class="x"><span class="tier">Xulosa</span><p>Bu nafaqat texnik «ushlab turish», balki <strong>identifikatsiya qurish</strong>: abituriyent o'zini «men allaqachon USAT talabasiman, faqat rasman emas» deb his qila boshlaydi. Bu his — eng kuchli konvertatsiya kuchi.</p></div>
+    <div class="t"><span class="tier">Tavsiya</span><p>Ritmni avtomatlashtiring (Bitrix24 + Telegram bot — bu USAT'da allaqachon qurilayotgan infratuzilmaga mos). Inson tomonidan emas, tizim tomonidan: barqaror, kechikmaydigan, har bir lid uchun bir xil sifatli.</p></div>
+  </div>
+
+  <h3>6.3 — Psixologik mexanizmlar: 200k nega ishlaydi</h3>
+  <p class="lead" style="font-size:15px">200 000 so'mlik mikro-to'lov tasodifiy emas — u xulq-atvor iqtisodining bir nechta isbotlangan modellarini bir vaqtda ishga soladi. Quyida har bir model, uning mexanizmi va USAT formulasi.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Kognitiv model</th><th>Mexanizm</th><th>USAT 200k formulasi</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mm-name">Qaytmas xarajat</span><span class="mm-en">sunk cost</span></td><td>To'langan 200k + sarflangan 2 oy o'qishni tashlab ketishni psixologik og'irlashtiradi.</td><td>«Siz allaqachon kirdingiz va o'rganyapsiz — boshqaga ketsangiz buni yo'qotasiz.»</td></tr>
+      <tr><td><span class="mm-name">Egalik effekti</span><span class="mm-en">endowment effect</span></td><td>Odam o'ziniki bo'lgan narsani ko'proq qadrlaydi — «mening kursim, mening progressim».</td><td>Shaxsiy kabinet, progress va ism yozilgan sertifikat — «bu meniki».</td></tr>
+      <tr><td><span class="mm-name">IKEA effekti</span><span class="mm-en">IKEA effect</span></td><td>Mehnat sarflagan narsaga qiymat oshadi — har bir tugatilgan dars qadrini ko'taradi.</td><td>Topshiriq, mini-loyiha, «o'zing qurgan» portfolio.</td></tr>
+      <tr><td><span class="mm-name">Nol-narx effekti</span><span class="mm-en">zero-price effect</span></td><td>«Bepul» — past narx emas, alohida psixologik kuch; nomutanosib jalb qiladi.</td><td>«200k joy uchun — AI kursi esa BEPUL bonus.»</td></tr>
+      <tr><td><span class="mm-name">Hozir tarafkashligi</span><span class="mm-en">present bias</span></td><td>Odam kelajakdagi foydadan ko'ra darhol foydani afzal ko'radi.</td><td>«Grant natijasini kutmang — bugun o'rganishni boshlang.»</td></tr>
+      <tr><td><span class="mm-name">Maqsad-gradienti + Zeigarnik</span><span class="mm-en">goal-gradient · Zeigarnik</span></td><td>Maqsadga yaqinlashgan sari harakat tezlashadi; tugallanmagan ish ongni band qiladi.</td><td>«Siz X%ni tugatdingiz» progress paneli + mentor eslatmasi.</td></tr>
+      <tr><td><span class="mm-name">Eshikka oyoq + izchillik</span><span class="mm-en">foot-in-the-door</span></td><td>Kichik majburiyatni bajargan odam keyingi kattasiga rozi bo'lishga moyil.</td><td>200k mikro-qadam → to'liq kontrakt tabiiy davomi sifatida.</td></tr>
+      <tr><td><span class="mm-name">Pul-hisobi ramkasi</span><span class="mm-en">mental accounting</span></td><td>Bir xil summa boshqacha ramkada arzonroq tuyuladi.</td><td>«200k — kontraktning atigi 1%i» / «kuniga bir choy puli».</td></tr>
+      <tr><td><span class="mm-name">Yo'qotish + afsus</span><span class="mm-en">loss · regret aversion</span></td><td>Yo'qotish foydadan ~2× og'riqli; odam afsuslanishdan qochadi.</td><td>«200k yo'qolmaydi — kontraktdan ayiriladi. Hech narsa yo'qotmaysiz.»</td></tr>
+      <tr><td><span class="mm-name">Langar + qopqon tanlov</span><span class="mm-en">anchoring · decoy</span></td><td>Birinchi ko'rilgan katta raqam keyingisini kichik ko'rsatadi; Tarif 1/2 tanlovni boshqaradi.</td><td>Avval to'liq kontrakt summasini, keyin 200k'ni ko'rsating.</td></tr>
+      <tr><td><span class="mm-name">Pratfall effekti</span><span class="mm-en">pratfall effect</span></td><td>Kichik kamchilikni tan olish ishonchni oshiradi — mukammallik shubha tug'diradi.</td><td>«Biz eng arzon emasmiz — buni yashirmayman, sababi shu...»</td></tr>
+      <tr><td><span class="mm-name">Boshlash energiyasi</span><span class="mm-en">activation energy · B=MAP</span></td><td>Birinchi qadam qanchalik oson bo'lsa, harakat shunchalik ehtimol.</td><td>200k bir tugma + darhol platformaga kirish — «1-darsni bugun ko'rasiz».</td></tr>
+      <tr><td><span class="mm-name">Tanqislik</span><span class="mm-en">scarcity · urgency</span></td><td>Cheklangan resurs qadrni oshiradi (faqat haqiqiy bo'lsa).</td><td>«AI oqimida [N] o'rin qoldi, iyul oqimi to'lyapti.»</td></tr>
+      <tr><td><span class="mm-name">Ijtimoiy isbot + birlik</span><span class="mm-en">social proof · unity</span></td><td>Odam boshqalar qilayotgan narsaga ergashadi; «biznikilar» kuchli.</td><td>«USAT oilasidasiz» + bitiruvchi karyera misollari.</td></tr>
+      <tr><td><span class="mm-name">O'tish narxi</span><span class="mm-en">switching cost · status-quo</span></td><td>Kirib bo'lgach, boshqaga o'tish vaqt/mehnat jihatdan qimmatlashadi.</td><td>Progress + sertifikat + odat — boshqa OTMga o'tishni «zarar» qiladi.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="chart-meth">Modellar manbasi: xulq-atvor iqtisodi va marketing psixologiyasi freymvorki (marketing-psychology skill). Har biri 200k mexanikasining aniq elementiga bog'langan.</p>
+
+  <h3>6.4 — Risklar va to'g'ri segmentlar</h3>
+  <div class="devil">
+    <div class="d"><span class="risk">200k juda past → jiddiy bo'lmaganlar oqib keladi?</span><span class="mit">Aksincha — past to'siq ko'p lid beradi, keyin AI platformadagi <b>faollik bo'yicha saralash</b> issiq lidlarni ajratadi. Raqobatchi 3 mln so'rab lidni boshida yo'qotadi; USAT lidni oladi, keyin sifatlaydi. <b>Bu yerda past to'siq — kuchli tomon.</b></span></div>
+    <div class="d"><span class="risk">Tryuk sifatida qabul qilinishi mumkin?</span><span class="mit"><b>Shaffof hisob-kitob</b> bilan yumshating: «istalgan vaqtda to'xtab ketishingiz mumkin, 200k baribir kontraktdan ayiriladi». Yashirin shart yo'qligi ishonchni quradi.</span></div>
+    <div class="d"><span class="risk">Raqobatchi nusxa olishi mumkin?</span><span class="mit"><b>Birinchi harakatlanuvchi ustunligi</b> + kontent sifati. Nusxa olgan raqobatchining platformasi bo'sh bo'ladi; USAT real, sifatli kontent bilan oldinda qoladi. Tezda ishga tushiring.</span></div>
+    <div class="d"><span class="risk">Darslar oxirigacha ko'rilmasligi (past completion)?</span><span class="mit">Bu eng jiddiy xavf — agar kontent zerikarli bo'lsa, lock-in ishlamaydi. Yechim: haftalik ritm + push + geymifikatsiya (progress, sertifikat) + jonli sessiya. <b>Kontent sifatiga investitsiya — shartsiz.</b></span></div>
+  </div>
+  <h4>Qaysi segmentlar uchun kuchliroq</h4>
+  <ul class="clean">
+    <li><strong>Viloyat abituriyentlari</strong> — ko'chishga ikkilanadi; AI kursi onlayn bo'lgani uchun masofadan ushlab turadi, qaror vaqtini cho'zadi.</li>
+    <li><strong>DTM / grant kutayotgan ikkilanuvchilar</strong> — aynan vakuumni to'ldiradi; «yo'qotadigan narsam yo'q» mantig'i bilan kiradi.</li>
+    <li><strong>Narxga sezgir oilalar</strong> — 200k arzon, «sinab ko'rish» psixologik to'sig'i past.</li>
+  </ul>
+</section>
+
+<!-- ===================== BLOCK 7: SCRIPTS ===================== -->
+<section id="b7">
+  <div class="eyebrow"><span class="blk">07</span><span class="rule"></span></div>
+  <h2>Tayyor skriptlar va Student Journey</h2>
+  <p class="lead">Tabiiy, og'zaki o'zbek tilida — operator to'g'ridan-to'g'ri ishlatadi. Har bir skript e'tirozni yumshoq yopib, abituriyentni 200 000 so'mlik mikro-to'lov orqali bitimga olib boradi. Bosim emas — maslahatchi ohangi.</p>
+
+  <!-- SCRIPT 1 -->
+  <div class="script">
+    <div class="script-head"><div><span class="s-no">SKRIPT 01</span><br><span class="s-title">«Diplomingiz o'tmaydi deyishyapti»</span></div><span class="s-when">e'tiroz: legitimlik</span></div>
+    <div class="script-body">
+      <div class="line obj"><span class="who">Abituriyent</span><p>«Sizlarni diplomingiz o'tmaydi, xususiy ekan deyishyapti...»</p></div>
+      <div class="line"><span class="who">Operator</span><p>«Tushunaman, bu juda muhim savol — to'g'ri qilib so'rayapsiz. Avvalo: bizning litsenziyamiz davlat tomonidan berilgan, diplomimiz Ta'lim to'g'risidagi qonunning 31-moddasiga ko'ra to'liq tan olinadi, buni saytimizdan ham ko'rsangiz bo'ladi.</p></div>
+      <div class="line"><span class="who">Operator (davom)</span><p>Lekin ochig'ini aytaman — bugun ish beruvchini diplomning o'zi emas, <strong>nimani bilishingiz</strong> qiziqtiradi. Shuning uchun bizda har bir talaba diplom bilan birga AI va Soft Skills bo'yicha sertifikat oladi. Ya'ni siz nafaqat qonuniy diplom, balki ish bozori bugun talab qilayotgan real ko'nikmani olasiz. Xohlasangiz, bitiruvchilarimiz qayerda ishlayotgani haqida ham ma'lumot yuboraman.»</p></div>
+      <div class="why"><b>Nega ishlaydi:</b> raqobatchi shu yerda to'xtaydi («litsenziya bor, tamom»). USAT bir bosqich yuqoriga chiqib, asl qo'rquvni (ishga joylashish) yopadi va AI sertifikatini farqlovchi sifatida kiritadi.</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 2 -->
+  <div class="script">
+    <div class="script-head"><div><span class="s-no">SKRIPT 02</span><br><span class="s-title">«Yotoqxonangiz yo'q ekan, qayerda yashayman?»</span></div><span class="s-when">e'tiroz: turar joy</span></div>
+    <div class="script-body">
+      <div class="line obj"><span class="who">Abituriyent / ota-ona</span><p>«Biz viloyatdanmiz, yotoqxonangiz bo'lmasa qiynalamiz-da...»</p></div>
+      <div class="line"><span class="who">Operator</span><p>«To'g'ri tashvishlanyapsiz, men sizni tushunaman — bola begona shaharga ketsa, eng avval 'qayerda yashaydi' degan savol bo'ladi. Shuning uchun biz buni o'zimiz hal qilamiz: universitetga yaqin, tekshirilgan turar joylar ro'yxati bor, narxi [diapazon] atrofida.</p></div>
+      <div class="line"><span class="who">Operator (davom)</span><p>Men sizga shu joylarning ro'yxatini, narxini va manzilini yuboraman, mas'ul xodimimiz transport va joylashish bo'yicha to'liq yordam beradi. Ya'ni siz bola bilan kelganda hammasi tayyor bo'ladi — qidirib yurmaysiz. Bu bizda alohida xizmat.»</p></div>
+      <div class="why"><b>Nega ishlaydi:</b> bozorda hech kim turar joyni «paket» qilib sotmaydi (faqat narx aytadi). USAT ota-onaning hissiy qo'rquvini yopadi — bu narxdan kuchliroq motiv.</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 3 -->
+  <div class="script">
+    <div class="script-head"><div><span class="s-no">SKRIPT 03</span><br><span class="s-title">«Kontraktingiz qimmat ekan»</span></div><span class="s-when">e'tiroz: narx</span></div>
+    <div class="script-body">
+      <div class="line obj"><span class="who">Abituriyent</span><p>«Falon universitetda 15 millon ekan, sizlarda qimmatroq-ku...»</p></div>
+      <div class="line"><span class="who">Operator</span><p>«Ha, bizda narx o'sha universitetdan biroz yuqori — buni yashirmayman. Lekin keling, nima uchun ekanini aytay: bu summaga sizga professor darajasidagi o'qituvchilar dars beradi, AI va Soft Skills platformasi kiradi, va [sharoit]. Ya'ni siz arzon diplom emas, <strong>4 yildan keyin ishga yaraydigan ko'nikma</strong> sotib olyapsiz.</p></div>
+      <div class="line"><span class="who">Operator (davom)</span><p>Va eng muhimi — hozir hammasini to'lash shart emas. Bugun atigi 200 ming so'm bilan joyingizni mahkamlaysiz va shu yozning o'zida AI kursini boshlaysiz. O'sha 200 ming yo'qolmaydi — kontraktdan ayiriladi. Ya'ni siz bugun bilim olishni boshlab, hech narsa yo'qotmaysiz. Kelishdikmi, havolani yuboraymi?»</p></div>
+      <div class="why"><b>Nega ishlaydi:</b> narxni inkor qilmaydi (ishonch), qiymat bilan o'raydi, keyin katta summani 200k mikro-qadamga aylantirib qarshilikni yo'qotadi.</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 4 -->
+  <div class="script">
+    <div class="script-head"><div><span class="s-no">SKRIPT 04</span><br><span class="s-title">«DTM/grant natijasini kutyapman»</span></div><span class="s-when">ikkilanish: kutish</span></div>
+    <div class="script-body">
+      <div class="line obj"><span class="who">Abituriyent</span><p>«Men avval DTM/grant natijasini ko'ray, keyin qaror qilaman...»</p></div>
+      <div class="line"><span class="who">Operator</span><p>«Juda to'g'ri qaror — grantga harakat qilish kerak, men sizni qo'llab-quvvatlayman. Lekin bir narsani o'ylab ko'ring: natijagacha hali [1–2 oy] bor. Shu vaqtni bekor o'tkazasizmi yoki foydali ishlatasizmi?</p></div>
+      <div class="line"><span class="who">Operator (davom)</span><p>Bugun 200 ming bilan joyingizni mahkamlasangiz, shu yoz davomida bizning AI va Soft Skills kursini bepul o'qiysiz — grant chiqsa ham, bu ko'nikma sizga qoladi, hech qayoqqa ketmaydi. Agar grantga o'tsangiz, 200 ming baribir yo'qolmaydi. Ya'ni siz hech narsa yo'qotmay, faqat yutasiz: yo grant + ko'nikma, yo USAT + allaqachon boshlangan ta'lim. Boshlab qo'yamizmi?»</p></div>
+      <div class="why"><b>Nega ishlaydi:</b> kutishni inkor qilmaydi (qarshilik chiqmaydi), «o'lik vaqtni» qiymatga aylantiradi, har ikki natijada ham abituriyent yutadigan «xavfsiz» tanlov yaratadi.</div>
+    </div>
+  </div>
+
+  <!-- SCRIPT 5 -->
+  <div class="script">
+    <div class="script-head"><div><span class="s-no">SKRIPT 05</span><br><span class="s-title">«Uydagilar bilan maslahatlashib ko'ray»</span></div><span class="s-when">yopuvchi: mikro-to'lov</span></div>
+    <div class="script-body">
+      <div class="line obj"><span class="who">Abituriyent</span><p>«Yaxshi ekan, lekin uydagilar bilan maslahatlashib, keyin aytaman...»</p></div>
+      <div class="line"><span class="who">Operator</span><p>«Albatta, bu katta qaror — oila bilan maslahatlashish kerak, men shoshirmayman. Faqat bitta narsa: o'rinlar cheklangan, iyul oqimi to'lyapti. Maslahatlashguningizcha joy ketib qolmasligi uchun, bugun atigi 200 ming bilan joyingizni ushlab tursangiz bo'ladi.</p></div>
+      <div class="line"><span class="who">Operator (davom)</span><p>Bu sizni hech narsaga majburlamaydi — agar fikringiz o'zgarsa ham, 200 ming kontraktdan ayiriladi, ya'ni yo'qolmaydi. Ayni paytda farzandingiz shu yoz AI kursini boshlaydi. Xohlasangiz, men hozir ota-onangizga ham qo'ng'iroq qilib, 15 daqiqada hammasini tushuntiraman — shunda maslahat ham osonroq bo'ladi. Qaysi biri qulay?»</p></div>
+      <div class="why"><b>Nega ishlaydi:</b> «maslahatlashaman» — bozordagi eng ko'p uchragan yopilmagan e'tiroz (ko'p satrda operator shunda telefonni o'chirgan). USAT: yengil FOMO + risksiz mikro-qadam + ota-onani jarayonga qo'shish (nish №6).</div>
+    </div>
+  </div>
+
+  <h3>Student Journey takomillashtirish (6-band tahlilidan)</h3>
+  <ol class="clean">
+    <li><strong>Qadam 1 — Birinchi kontakt (0–60 daqiqa):</strong> qo'ng'iroq tugashi bilan shaxsiy TG havola + 20 soniyalik ovozli xabar + ism bilan murojaat. «Qidirib o'tirmang» tamoyili. <span class="pill g">tez g'alaba</span></li>
+    <li><strong>Qadam 2 — Ro'yxat + imtihon:</strong> imtihonni hech qachon qo'rqinchli ball bilan boshlamang. «Avval joyni mahkamlaymiz, keyin yumshoq imtihon» ketma-ketligi. Har qadamda «keyingi nima bo'ladi»ni oldindan ayting (raqobatchilar buni qilmaydi — abituriyent noaniqlikda qoladi).</li>
+    <li><strong>Qadam 3 — 200k mikro-to'lov:</strong> bron emas, «AI kursiga kirish» sifatida taqdim eting. To'lov ortidan darhol platformaga kirish ochilsin — «1-darsni bugun ko'rasiz».</li>
+    <li><strong>Qadam 4 — Iyul–avgust ritmi:</strong> haftalik progress, mini-sertifikat, mentor xabari (06-blok mexanikasi). Avtomatlashtirilgan, kechikmaydigan.</li>
+    <li><strong>Qadam 5 — Avgust konvertatsiya:</strong> DTM natijasi vaqtida «siz allaqachon X% tugatdingiz, USAT oilasidasiz» xabari + yakuniy shartnoma taklifi. Sunk-cost + endowment ishlaydi.</li>
+  </ol>
+</section>
+
+<!-- ===================== BLOCK 8: ACTION PLAN + RISKS ===================== -->
+<section id="b8">
+  <div class="eyebrow"><span class="blk">08</span><span class="rule"></span></div>
+  <h2>Harakatlar rejasi, ustuvorliklar va risklar</h2>
+  <p class="lead">Hammasini birvarakayiga qilib bo'lmaydi. Quyida tavsiyalar ikkiga ajratilgan: <strong>tez g'alabalar</strong> — kunlar ichida, deyarli pulsiz, faqat intizom bilan; va <strong>strategik tikishlar</strong> — resurs, vaqt va jamoa talab qiladi, lekin uzoq muddatli ustunlik beradi. Oxirida — «iblis advokati»: bu reja qayerda sinishi mumkin.</p>
+
+  <h3>Tez g'alabalar — 1–2 hafta ichida</h3>
+  <ol class="clean">
+    <li><strong>60-daqiqa havola qoidasi.</strong> Har bir qo'ng'iroqdan keyin 60 daqiqa ichida shaxsiy Telegram havola + 20 soniyalik ovozli xabar + ism bilan murojaat. Bozorning 73%i umuman havola yubormaydi — bu o'lchamda darhol №1 bo'lasiz. <span class="pill g">tez g'alaba · pulsiz</span></li>
+    <li><strong>5 ta e'tiroz skriptini joriy etish.</strong> 07-blokdagi skriptlarni operatorlarga tarqating, 2 kun rol o'yini (diplom, yotoqxona, narx, DTM kutish, «maslahatlashaman»). Raqobatchilarning e'tiroz javoblari bir xil va sayoz — tayyor skript bilan darhol ustun chiqasiz. <span class="pill g">tez g'alaba</span></li>
+    <li><strong>200k ni «bron» emas, «AI kursiga kirish» deb qayta nomlash.</strong> Skript: «bugun 200 ming bilan joyingizni mahkamlab, shu yoz AI kursini boshlaysiz — bu pul yo'qolmaydi, kontraktdan ayiriladi». Bir xil to'lov, butunlay boshqa psixologik ramka. <span class="pill g">tez g'alaba</span></li>
+    <li><strong>Shaffof narx varaqasi + qiymat o'rami.</strong> Operator narxni hech qachon quruq aytmaydi — har doim «...bu summaga professor o'qituvchilar, AI + Soft Skills, [sharoit] kiradi» bilan o'raydi. Standart bir varaqlik «narx + nima kiradi» hujjati. <span class="pill y">tez · o'rta ta'sir</span></li>
+    <li><strong>Ssilka/QA intizomi.</strong> Har havola yuborilgani, kanali va vaqti CRMda belgilanadi; «va'da berib yubormaslik» (bozorda 3%) butunlay taqiqlanadi — ishonchni o'ldiradi. <span class="pill y">tez</span></li>
+  </ol>
+
+  <h3>Strategik tikishlar — oylar, resurs va jamoa</h3>
+  <ol class="clean">
+    <li><strong>AI + Soft Skills platformasini ishga tushirish.</strong> 8 video-darsning sifatli ishlab chiqilishi — butun yozgi strategiyaning yuragi. Kontent zerikarli bo'lsa, lock-in qulaydi. Sifatga investitsiya — shartsiz. <span class="pill b">strategik · yuqori ta'sir</span></li>
+    <li><strong>Avtomatlashtirilgan haftalik ritm (Bitrix24 + Telegram bot).</strong> Iyul–avgust vakuumida abituriyentni ushlab turuvchi mexanizm: haftalik progress, mini-sertifikat, mentor xabari — qo'lda emas, avtomatik va kechikmaydigan. Sizning mavjud bot infratuzilmangizga to'g'ri keladi. <span class="pill b">strategik</span></li>
+    <li><strong>Yotoqxona + transport paketi.</strong> Tekshirilgan turar joy ro'yxati, narx diapazoni, transfer va joylashishda yordam — «paket» qilib. Bozorda hech kim turar joyni xizmat sifatida sotmaydi; viloyat oilasining asosiy qo'rquvini yopadi. <span class="pill b">strategik</span></li>
+    <li><strong>Ota-ona dasturi.</strong> Qaror qabul qiluvchi ko'pincha ota-ona. Operatorga «ota-onaga 15 daqiqalik parallel qo'ng'iroq» protokoli, ularga moslangan til (xavfsizlik, turar joy, ish bilan ta'minlash). <span class="pill b">strategik</span></li>
+    <li><strong>Bitiruvchilar natijasi bazasi.</strong> «Diplomingiz o'tadimi?» e'tirozini raqamlar bilan yopadigan dalil: kim qayerda ishlaydi, qancha maosh. Bir marta yig'iladi — yillar davomida sotadi. <span class="pill b">strategik · o'rta</span></li>
+    <li><strong>Call-markaz sig'imi va CRM lead-scoring.</strong> Tezlik va ritm va'dasi yetarli operatorsiz quruq qoladi; lidlarni sifati bo'yicha baholab (200k to'laganlar — yuqori prioritet) resursni to'g'ri taqsimlash kerak. <span class="pill y">strategik · ehtiyot</span></li>
+  </ol>
+
+  <h3>Ta'sir / murakkablik matritsasi</h3>
+  <div class="matrix">
+    <div class="mq win">
+      <h5>↑ Ta'sir · ↓ Murakkablik — DARHOL QIL</h5>
+      <ul>
+        <li>60-daqiqa havola + ovozli xabar</li>
+        <li>5 ta e'tiroz skripti + rol o'yini</li>
+        <li>200k «AI kursiga kirish» ramkasi</li>
+        <li>Ssilka/QA intizomi</li>
+      </ul>
+    </div>
+    <div class="mq big">
+      <h5>↑ Ta'sir · ↑ Murakkablik — STRATEGIK TIKISH</h5>
+      <ul>
+        <li>AI + Soft Skills platforma (sifatli kontent)</li>
+        <li>Avtomatik haftalik ritm (bot + CRM)</li>
+        <li>Yotoqxona + transport paketi</li>
+        <li>Ota-ona dasturi</li>
+      </ul>
+    </div>
+    <div class="mq fill">
+      <h5>↓ Ta'sir · ↓ Murakkablik — TO'LDIRUVCHI</h5>
+      <ul>
+        <li>Shaffof narx varaqasi</li>
+        <li>Bitiruvchi natijalari (boshlang'ich yig'ish)</li>
+        <li>Ijtimoiy tarmoq «sharhlar» to'plami</li>
+      </ul>
+    </div>
+    <div class="mq skip">
+      <h5>↓ Ta'sir · ↑ Murakkablik — HOZIRCHA KUTSIN</h5>
+      <ul>
+        <li>Noldan mustaqil murakkab LMS qurish</li>
+        <li>Qimmat geymifikatsiya / mobil ilova</li>
+        <li>Keng lead-scoring modeli (avval oddiy teglar)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Tartib: avval chap-yuqori katakni to'liq ishga soling (eng yuqori ROI, pulsiz), parallel ravishda o'ng-yuqori tikishlarni boshlang. Chap-pastni bo'sh vaqtda, o'ng-pastga hozircha tegmang.</p>
+
+  <h3>«Iblis advokati» — bu reja qayerda sinishi mumkin</h3>
+  <div class="devil">
+    <div class="d">
+      <span class="risk">200 000 so'm juda past → lid sifati pasayadi</span>
+      <span class="mit">Arzon to'siq jiddiy bo'lmagan abituriyentni ham kiritadi; 200k to'laganlarning konversiyasi past bo'lsa, jamoa «bo'sh» lidlarga vaqt sarflaydi. <b>Yechim: lead-scoring + 200k ni «jiddiy birinchi qadam» sifatida ramkalash + operator filtri (kim haqiqatan qiziqqan).</b></span>
+    </div>
+    <div class="d">
+      <span class="risk">Tezlik/ritm va'dasi yetarli operatorsiz quruq qoladi</span>
+      <span class="mit">60-daqiqa qoida va haftalik ritm 80+ operator va avtomatika talab qiladi; resurs yetmasa, va'da buziladi va ishonch o'ladi (bozordagi «va'da berib yubormaslik» xatosini takrorlaysiz). <b>Yechim: bot avtomatlashtirishi inson yukini kamaytiradi; sig'imni bosqichma-bosqich, oqim o'sishiga qarab kengaytiring.</b></span>
+    </div>
+    <div class="d">
+      <span class="risk">Raqobatchi nusxa oladi</span>
+      <span class="mit">200k + AI taklifni ko'rgan raqobatchi xuddi shunday «bepul kurs» e'lon qilishi mumkin. <b>Yechim: birinchi harakatlanuvchi ustunligi + kontent sifati + ijro tezligi — bularni e'londek tez nusxa qilib bo'lmaydi. Brend «AI universiteti» pozitsiyasini birinchi bo'lib egallashi shart.</b></span>
+    </div>
+    <div class="d">
+      <span class="risk">AI kontenti sifatsiz bo'lsa — butun lock-in qulaydi</span>
+      <span class="mit">Agar darslar zerikarli bo'lsa, completion past bo'ladi, «siz allaqachon o'qiyapsiz» argumenti yolg'on bo'lib qoladi va sunk-cost ishlamaydi. <b>Yechim: kontentga shartsiz investitsiya + jonli sessiya + progress/sertifikat geymifikatsiyasi. Bu — muzokara qilinmaydigan band.</b></span>
+    </div>
+    <div class="d">
+      <span class="risk">Premium narx byudjet segmentini butunlay yo'qotadi</span>
+      <span class="mit">«Qiymat sotamiz» strategiyasi 11–13 mln qidiruvchi katta ommani oqimdan chiqaradi; lid hajmi torayishi mumkin. <b>Yechim: bu — ataylab qilingan segmentatsiya, xato emas. USAT narx urushiga kirmaydi. Lekin shuning uchun qiymat narrativi (AI, professor, ish bilan ta'minlash) g'oyat kuchli va isbotli bo'lishi shart — aks holda «qimmat, lekin nega?» savoli yopilmaydi.</b></span>
+    </div>
+    <div class="d">
+      <span class="risk">Strategiya notekis/eskirgan ma'lumotga qurilgan</span>
+      <span class="mit">Bron real minimumi undirilmagan, narxlar mavsumiy o'zgaradi, ayrim yozuvlar bir so'zlik — ba'zi xulosalar ehtimollik, fakt emas (ishonch darajalariga qarang). <b>Yechim: keyingi sirli xarid to'lqini (ikki bosqichli bron bosimi, QA, vaqt belgilash) + narx jadvalini davriy yangilash. Strategiyani «tirik hujjat» sifatida saqlang.</b></span>
+    </div>
+  </div>
+
+  <div class="callout brand">
+    <span class="co-tag">Yakuniy mantiq</span>
+    <p>Bozorning markaziy haqiqati: <strong>raqobatchilarning 81%i sotuvni yopa olmaydi, 73%i havola yubormaydi, 34%i bron uchun pul ham so'ramaydi.</strong> Demak USATning asosiy raqibi — boshqa universitet emas, balki <strong>abituriyentning sukunatdagi ikkilanishi</strong>. 200 000 so'mlik mikro-qadam aynan shu ikkilanishni harakatga aylantiradi: u arzon, qaytmas emas (kontraktdan ayiriladi), va darhol qiymat (AI kursi) beradi. Tez g'alabalar buni bugun ishga soladi; strategik tikishlar esa iyul–avgust vakuumida abituriyentni USAT ongida ushlab turadi.</p>
+  </div>
+</section>
+
+</div><!-- /.wrap -->
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#CBD9E6;font-family:'Fraunces',serif;font-size:15px">USAT · Unicum Foundation</strong><br>
+      Raqobat razvedkasi dosyesi — ichki strategik hujjat
+    </div>
+    <div class="mono">
+      USUL: Sirli Xaridor · NAMUNA: 64 qo'ng'iroq / ~44 OTM<br>
+      DOSYE: RAQOBAT-RAZVEDKA / 2026-Q3 · MAXFIY<br>
+      Tahlil uch darajada: FAKT · XULOSA · TAVSIYA
+    </div>
+  </div>
 </footer>
-
+<script id="cdata" type="application/json">{"points":[{"name":"Buxoro Inn.Tib.","x":10.9,"y":7.5,"n":1,"usat":false},{"name":"Osiyo Tex","x":11,"y":4.0,"n":1,"usat":false},{"name":"Iqt-pedagogika","x":12,"y":3.25,"n":2,"usat":false},{"name":"ATMU","x":12.8,"y":6.08,"n":3,"usat":false},{"name":"Ma'mun","x":14,"y":2.75,"n":2,"usat":false},{"name":"Beruniy","x":15,"y":2.5,"n":2,"usat":false},{"name":"Navoiy","x":15,"y":5.17,"n":3,"usat":false},{"name":"Ipak yo'li","x":16,"y":2.25,"n":1,"usat":false},{"name":"Buxoro Innov.","x":16,"y":1.5,"n":1,"usat":false},{"name":"Buxoro PXTI","x":16,"y":2.75,"n":2,"usat":false},{"name":"Angren","x":16,"y":3.25,"n":1,"usat":false},{"name":"EMU","x":16.4,"y":4.0,"n":2,"usat":false},{"name":"Osiyo Xalqaro","x":17.3,"y":4.83,"n":3,"usat":false},{"name":"Ijt.siyosiy","x":18,"y":6.5,"n":2,"usat":false},{"name":"Perfect","x":18.5,"y":4.0,"n":1,"usat":false},{"name":"Oriental","x":18.5,"y":5.75,"n":2,"usat":false},{"name":"Aniq fanlar","x":18.5,"y":9.25,"n":1,"usat":false},{"name":"ISFT","x":18.9,"y":2.88,"n":2,"usat":false},{"name":"Alfraganus","x":19,"y":3.62,"n":2,"usat":false},{"name":"Millat Umidi","x":19.5,"y":3.25,"n":2,"usat":false},{"name":"Mehnat-ijt.","x":20,"y":2.75,"n":2,"usat":false},{"name":"Diplomat","x":20.9,"y":2.12,"n":2,"usat":false},{"name":"USAT","x":22.9,"y":4.62,"n":2,"usat":true},{"name":"IT Park","x":25.4,"y":1.25,"n":2,"usat":false},{"name":"Japan Digital","x":37.5,"y":2.75,"n":2,"usat":false},{"name":"Digital","x":38.0,"y":6.62,"n":2,"usat":false},{"name":"PDP","x":39,"y":0.75,"n":1,"usat":false},{"name":"British Mgmt","x":40,"y":4.0,"n":1,"usat":false},{"name":"Amerika Tex","x":49.3,"y":1.5,"n":1,"usat":false},{"name":"Central Asian","x":58,"y":7.5,"n":1,"usat":false}],"sell":[{"label":"Passiv","count":31,"pct":50},{"label":"Yomon/qo'pol","count":19,"pct":31},{"label":"Kuchli","count":12,"pct":19}],"link":[{"label":"Ssilka yubormadi","count":45,"pct":73},{"label":"Darhol TG/SMS","count":13,"pct":21},{"label":"Va'da—kelmadi","count":2,"pct":3},{"label":"Faqat sayt","count":2,"pct":3}],"dorm":[{"label":"Yotoqxona bor","count":47,"pct":76},{"label":"Ijara topib beradi","count":8,"pct":13},{"label":"Yo'q","count":7,"pct":11}],"bron":[{"label":"Pul talab qiladi","count":34,"pct":55},{"label":"Pul so'ramaydi","count":21,"pct":34},{"label":"Imtihon-first/mujmal","count":6,"pct":10},{"label":"Noaniq","count":1,"pct":2}]}</script>
 <script>
-/* ─── INTERSECTION OBSERVER ────────────────────────── */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.fade').forEach(el => io.observe(el));
+(function(){
+  var C={ink:'#13171F',brand:'#1F5F8B',brandDeep:'#16486b',slate:'#64748B',amber:'#B07A12',green:'#3E7A3E',red:'#A83232',grid:'rgba(19,23,31,0.08)',soft:'#5b6470'};
+  var data;
+  try{ data=JSON.parse(document.getElementById('cdata').textContent); }catch(e){ return; }
+  function noChart(){
+    document.querySelectorAll('.chart-wrap').forEach(function(w){
+      w.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8A8378;font-size:13px;font-style:italic;text-align:center;padding:0 20px">Grafiklarni ko\'rsatish uchun internet ulanishi kerak (Chart.js). Matn, jadval va xulosalar to\'liq mavjud.</div>';});
+  }
+  if(typeof Chart==='undefined'){ noChart(); return; }
 
-/* ─── BAR CHART BUILDER ─────────────────────────────
-   Uses CSS for bars — no Chart.js dependency.
-   All bars start at width:0 and animate to --w via
-   class toggle when the section scrolls into view.    */
+  var barLabels={id:'barLabels',afterDatasetsDraw:function(ch){
+    var ctx=ch.ctx; ch.data.datasets.forEach(function(ds,di){var meta=ch.getDatasetMeta(di);
+      meta.data.forEach(function(bar,i){var v=ds.data[i];ctx.save();
+        ctx.font='600 12.5px IBM Plex Mono, monospace';ctx.fillStyle=C.ink;ctx.textBaseline='middle';ctx.textAlign='left';
+        ctx.fillText(v+'%',bar.x+8,bar.y);ctx.restore();});});
+  }};
 
-function buildBars(containerId, items, maxVal, formatVal, colorFn, labelWidth) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+  var scatterAnno={id:'scatterAnno',beforeDatasetsDraw:function(ch){
+    var xs=ch.scales.x,ys=ch.scales.y,ctx=ch.ctx;
+    var x0=xs.getPixelForValue(20),x1=xs.right,y0=ys.top,y1=ys.getPixelForValue(6);
+    ctx.save();ctx.fillStyle='rgba(31,95,139,0.07)';ctx.fillRect(x0,y0,x1-x0,y1-y0);
+    ctx.strokeStyle='rgba(31,95,139,0.35)';ctx.setLineDash([5,4]);ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+    ctx.setLineDash([]);ctx.fillStyle='rgba(31,95,139,0.9)';ctx.font='600 11px IBM Plex Mono, monospace';ctx.textAlign='right';
+    ctx.fillText("OCHIQ MAYDON",x1-8,y0+15);ctx.font='500 10px Inter, sans-serif';ctx.fillText("qimmat + yuqori servis",x1-8,y0+29);
+    ctx.restore();
+  },afterDatasetsDraw:function(ch){
+    var ctx=ch.ctx,label=['USAT','IT Park','Diplomat','Aniq fanlar','PDP','Digital','Japan Digital'];
+    ch.data.datasets.forEach(function(ds,di){var meta=ch.getDatasetMeta(di);
+      meta.data.forEach(function(pt,i){var nm=ds.data[i].name;if(label.indexOf(nm)<0)return;ctx.save();
+        ctx.font=(nm==='USAT'?'700 12px':'500 10.5px')+' Inter, sans-serif';
+        ctx.fillStyle=(nm==='USAT'?C.brandDeep:C.soft);ctx.textAlign='left';ctx.textBaseline='bottom';
+        ctx.fillText(nm,pt.x+8,pt.y-4);ctx.restore();});});
+  }};
 
-  items.forEach(item => {
-    const pct = Math.min(100, Math.round((item.v / maxVal) * 100));
-    const color = colorFn(item);
-    const isUsat = item.usat === true;
+  var comp=data.points.filter(function(p){return !p.usat;});
+  var usat=data.points.filter(function(p){return p.usat;});
+  new Chart(document.getElementById('cPos'),{type:'scatter',
+    data:{datasets:[
+      {label:'Raqobatchilar',data:comp,backgroundColor:'rgba(100,116,139,0.55)',borderColor:'rgba(100,116,139,0.9)',pointRadius:6,pointHoverRadius:8},
+      {label:'USAT (baza)',data:usat,backgroundColor:C.brand,borderColor:C.brandDeep,pointRadius:11,pointHoverRadius:13,pointStyle:'rectRot'}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:8,right:16,bottom:6,left:6}},
+      plugins:{legend:{position:'top',labels:{font:{family:'Inter',size:12},color:C.ink,usePointStyle:true}},
+        tooltip:{enabled:true,callbacks:{label:function(c){return c.raw.name+': '+c.raw.x+' mln · servis '+c.raw.y+'/10';}}}},
+      scales:{
+        x:{title:{display:true,text:"Narx — kunduzgi kontrakt (mln so'm)",font:{family:'Inter',size:13},color:C.soft},ticks:{color:C.soft,font:{size:12}},grid:{color:C.grid},min:9},
+        y:{title:{display:true,text:'Sotuv / servis indeksi (0–10)',font:{family:'Inter',size:13},color:C.soft},ticks:{color:C.soft,font:{size:12}},grid:{color:C.grid},min:0,max:10}}},
+    plugins:[scatterAnno]});
 
-    const row = document.createElement('div');
-    row.className = 'bar-row' + (isUsat ? ' usat-row' : '');
-    row.innerHTML = `
-      <div class="bar-label" title="${item.u}">${item.u}</div>
-      <div class="bar-track">
-        <div class="bar-fill ${color}" style="--w:${pct}%"></div>
-      </div>
-      <div class="bar-val">${formatVal(item.v)}</div>
-    `;
-    container.appendChild(row);
-  });
+  function hbar(id,arr,cmap){var labels=arr.map(function(a){return a.label;}),vals=arr.map(function(a){return a.pct;}),colors=arr.map(function(a){return cmap(a.label);});
+    new Chart(document.getElementById(id),{type:'bar',
+      data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderRadius:4,barThickness:26}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:38,left:4}},
+        plugins:{legend:{display:false},tooltip:{enabled:true,callbacks:{label:function(c){return c.parsed.x+'%';}}}},
+        scales:{x:{display:false,max:Math.max.apply(null,vals)*1.2,grid:{display:false}},
+          y:{ticks:{color:C.ink,font:{family:'Inter',size:13}},grid:{display:false}}}},plugins:[barLabels]});}
+  hbar('cSell',data.sell,function(l){return l.indexOf('Kuchli')>=0?C.green:(l.indexOf('Yomon')>=0?C.red:C.slate);});
+  hbar('cLink',data.link,function(l){return l.indexOf('Darhol')>=0?C.green:(l.indexOf('yubormadi')>=0?C.red:(l.indexOf("Va'da")>=0?C.amber:C.slate));});
 
-  /* animate bars when section enters viewport */
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
-          setTimeout(() => bar.classList.add('animated'), i * 30);
-        });
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  obs.observe(container);
-}
-
-/* ─── CONTRACT PRICES ──────────────────────────────── */
-const prices = [
-  {u:"Buxoro Tibbiyot (1-iyul)",v:10.9},{u:"Osiyo Texnologiyalar",v:11},
-  {u:"ATMU · Iqtisodiyot",v:11.5},{u:"Ma'mun (Xorazm online)",v:12},
-  {u:"Iqtisodiyot va Pedagogika",v:12},{u:"Navoiy Innovatsiyalar",v:15},
-  {u:"Abu Rayhon Beruniy",v:15},{u:"Ipak Yo'li",v:16},
-  {u:"Buxoro Innovatsiyalar",v:16},{u:"Buxpxti",v:16},
-  {u:"Angren",v:16},{u:"Ma'mun",v:16},{u:"EMU",v:16.75},
-  {u:"Osiyo Xalqaro (IT)",v:17},{u:"Ijtimoiy va Siyosiy",v:18},
-  {u:"Digital (mahalliy)",v:18},{u:"Millat Umidi (CIU)",v:18},
-  {u:"Aniq Fanlar",v:18.5},{u:"Perfect",v:18.5},
-  {u:"ALFRAGANUS",v:19},{u:"USAT · IT ★",v:19.4,usat:true},
-  {u:"Mehnat Akademiyasi",v:20},{u:"Oriental",v:20},
-  {u:"USAT · Iqtisod ★",v:22.9,usat:true},
-  {u:"IT Park",v:25.4},{u:"JDU (Dasturiy)",v:37.9},
-  {u:"Digital (xalqaro)",v:38},{u:"PDP",v:39},
-  {u:"British Management",v:40},{u:"Amerika Texno",v:49.28},
-  {u:"Central Asian",v:58},
-].sort((a,b)=>a.v-b.v);
-
-/* split into market (raqobat to'plami) + premium so outliers
-   don't crush the band where USAT actually competes */
-const priceMarket  = prices.filter(p => p.v <= 25.4);
-const pricePremium = prices.filter(p => p.v > 25.4);
-buildBars('priceChartMarket', priceMarket, 25,
-  v => v + ' mln',
-  item => item.usat ? 'amber' : 'slate',
-  200
-);
-buildBars('priceChartPremium', pricePremium, 60,
-  v => v + ' mln',
-  item => item.usat ? 'amber' : 'gold',
-  200
-);
-
-/* ─── BRON ─────────────────────────────────────────── */
-const brons = [
-  {u:"USAT ★",v:0.2,usat:true},
-  {u:"Perfect",v:0.3},{u:"Mehnat Akademiyasi",v:0.5},
-  {u:"Buxoro Tibbiyot",v:0.75},{u:"Ijtimoiy va Siyosiy",v:1},
-  {u:"Millat Umidi",v:1},{u:"Abu Rayhon Beruniy",v:1.5},
-  {u:"Buxoro Innovatsiyalar",v:2},{u:"Ma'mun Xorazm",v:3},
-  {u:"EMU",v:3.35},{u:"Amerika Texno",v:5},
-  {u:"JDU",v:9.475},{u:"IT Park",v:12},
-];
-buildBars('bronChart', brons, 12,
-  v => v + ' mln',
-  item => item.usat ? 'amber' : item.v >= 5 ? 'red' : 'slate',
-  200
-);
-
-/* ─── DORM ──────────────────────────────────────────── */
-const dorms = [
-  {u:"ATMU",v:225},{u:"Angren",v:300},{u:"Ma'mun",v:300},
-  {u:"Osiyo Texno/Xalqaro",v:400},{u:"Buxoro Inn.",v:450},
-  {u:"Navoiy",v:500},{u:"Ipak Yo'li",v:500},{u:"Buxpxti",v:500},
-  {u:"Oriental",v:500},{u:"Mehnat Akad.",v:500},
-  {u:"Ijtimoiy va Siyosiy",v:600},{u:"PDP",v:750},
-  {u:"JDU",v:800},{u:"EMU",v:800},{u:"Perfect",v:850},
-  {u:"Farmatsevtika",v:900},
-  {u:"Central Asian",v:1250},{u:"ALFRAGANUS",v:1300},
-  {u:"British Management",v:3000},
-];
-buildBars('dormChart', dorms, 1500,
-  v => v + 'K',
-  item => item.v <= 400 ? 'tier1' : item.v <= 900 ? 'tier2' : 'tier3',
-  200
-);
-
-/* ─── BALL ──────────────────────────────────────────── */
-const balls = [
-  {u:"Diplomat",v:30},{u:"PDP",v:50},{u:"Buxoro Tibbiyot",v:50},
-  {u:"EMU",v:54},{u:"Mehnat Akademiyasi",v:56},
-  {u:"ALFRAGANUS",v:56.7},{u:"Ipak Yo'li",v:56.7},
-  {u:"Oriental",v:56.6},{u:"Navoiy",v:56.7},
-  {u:"Iqtisodiyot va Pedagogika",v:56.7},
-  {u:"Osiyo Xalqaro",v:60},{u:"Impuls",v:60},{u:"IT Park (60%)",v:60},
-  {u:"Buxpxti",v:60},{u:"Abu Rayhon Beruniy",v:63},
-  {u:"USAT ★",v:66.3,usat:true},
-  {u:"Millat Umidi",v:67},{u:"Aniq Fanlar",v:70},
-  {u:"ISFT (kunduzgi)",v:70},{u:"Buxoro Innovatsiyalar",v:80},
-  {u:"KIUF",v:120},{u:"JDU / Digital",v:200},
-  {u:"Amerika Texno (DTM)",v:400},
-];
-buildBars('ballChart', balls, 80,
-  v => v + ' ball',
-  item => item.usat ? 'amber' : item.v <= 60 ? 'tier1' : item.v >= 100 ? 'tier3' : 'slate',
-  200
-);
-
-/* ─── READING PROGRESS BAR ──────────────────────────── */
-const rp = document.getElementById('readProgress');
-if (rp) {
-  const onScroll = () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    rp.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  onScroll();
-}
-
-/* ─── SORTABLE COMPARISON TABLE ─────────────────────── */
-document.querySelectorAll('table thead th').forEach((th, idx) => {
-  let asc = true;
-  th.insertAdjacentHTML('beforeend', ' <span class="sort-ind">⇅</span>');
-  th.addEventListener('click', () => {
-    const tbody = th.closest('table').querySelector('tbody');
-    const rows = Array.from(tbody.querySelectorAll('tr'));
-    const num = s => {
-      const m = String(s).replace(/\s| /g, '').match(/-?\d+\.?\d*/);
-      return m ? parseFloat(m[0]) : NaN;
-    };
-    rows.sort((a, b) => {
-      const x = a.children[idx] ? a.children[idx].textContent.trim() : '';
-      const y = b.children[idx] ? b.children[idx].textContent.trim() : '';
-      const nx = num(x), ny = num(y);
-      const r = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y, 'uz');
-      return asc ? r : -r;
-    });
-    rows.forEach(row => tbody.appendChild(row));
-    asc = !asc;
-  });
-});
+  function donut(id,arr,cmap){var labels=arr.map(function(a){return a.label+' — '+a.pct+'%';}),vals=arr.map(function(a){return a.count;}),colors=arr.map(function(a){return cmap(a.label);});
+    new Chart(document.getElementById(id),{type:'doughnut',
+      data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderColor:'#fff',borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'56%',layout:{padding:6},
+        plugins:{legend:{position:'right',labels:{color:C.ink,font:{family:'Inter',size:11.5},usePointStyle:true,boxWidth:9,padding:9}},
+          tooltip:{enabled:true,callbacks:{label:function(c){return c.label.replace(/ — .*/,'')+': '+c.parsed+' ta';}}}}}});}
+  donut('cDorm',data.dorm,function(l){return l.indexOf('bor')>=0?C.green:(l.indexOf('Ijara')>=0?C.amber:C.red);});
+  donut('cBron',data.bron,function(l){return l.indexOf('talab')>=0?C.brand:(l.indexOf("so'ramaydi")>=0?C.amber:(l.indexOf('Noaniq')>=0?'#9aa3ad':C.slate));});
+})();
 </script>
 </body>
 </html>
